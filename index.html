@@ -5,9 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NixoCoin | El futuro también se escribe con tinta</title>
+<title>NixoCoin | The Next Digital Era</title>
 
-<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -16,168 +16,111 @@
     box-sizing: border-box;
 }
 
-body {
-    background: #21180f;
-    color: #28190e;
-    font-family: 'Cormorant Garamond', serif;
-    padding: 12px;
+html {
+    scroll-behavior: smooth;
 }
 
-/* PERGAMINO MEDIEVAL */
+body {
+    background: #070b16;
+    color: #eef4ff;
+    font-family: 'Inter', sans-serif;
+    padding: 18px;
+}
+
+/* FONDO PRINCIPAL */
 .parchment {
     max-width: 1250px;
     margin: 15px auto;
-    padding: 35px;
     position: relative;
-    isolation: isolate;
     overflow: hidden;
+    border: 1px solid #253b65;
+    border-radius: 22px;
 
-    background-color: #dfc18a;
-
-    background-image:
-        /* Bordes ligeramente quemados */
-        radial-gradient(ellipse at 0% 0%, #75421f88 0%, transparent 20%),
-        radial-gradient(ellipse at 100% 0%, #75421f88 0%, transparent 20%),
-        radial-gradient(ellipse at 0% 100%, #75421f88 0%, transparent 22%),
-        radial-gradient(ellipse at 100% 100%, #75421f88 0%, transparent 22%),
-
-        /* Manchas de antigüedad */
-        radial-gradient(ellipse at 22% 28%, #9a713d33 0%, transparent 12%),
-        radial-gradient(ellipse at 78% 65%, #80552b33 0%, transparent 15%),
-        radial-gradient(ellipse at 45% 88%, #9b693733 0%, transparent 10%),
-
-        /* Color natural del papel */
-        radial-gradient(ellipse at center, #f3e2bd 0%, #e5ca98 65%, #c59b62 100%);
-
-    border: 10px double #70451f;
+    background:
+        radial-gradient(ellipse at 15% 5%, #123a6744, transparent 35%),
+        radial-gradient(ellipse at 90% 25%, #492b7540, transparent 35%),
+        radial-gradient(ellipse at 50% 100%, #102b5144, transparent 45%),
+        #0a1020;
 
     box-shadow:
-        0 0 30px #000,
-        inset 0 0 45px #80532966,
-        inset 0 0 85px #9a693c44;
+        0 0 50px #00000088,
+        0 0 35px #1265c522;
 }
 
-/* TEXTURA DE FIBRAS */
 .parchment::before {
     content: "";
     position: absolute;
     inset: 0;
-    z-index: -1;
     pointer-events: none;
+    opacity: .25;
 
     background-image:
-        repeating-linear-gradient(
-            4deg,
-            transparent 0px,
-            #805b3017 1px,
-            transparent 2px,
-            transparent 8px
-        ),
-        repeating-linear-gradient(
-            93deg,
-            transparent 0px,
-            #76502a12 1px,
-            transparent 2px,
-            transparent 11px
-        ),
-        radial-gradient(ellipse at 30% 20%, #8d5c2922 0%, transparent 10%),
-        radial-gradient(ellipse at 75% 80%, #8d5c2922 0%, transparent 12%);
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+
+    background-size: 45px 45px;
 }
 
-/* PLIEGUES SUAVES DEL PAPEL */
-.parchment::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background-image:
-        linear-gradient(
-            112deg,
-            transparent 0%,
-            #8b633014 34%,
-            #fff0c822 36%,
-            transparent 39%
-        ),
-        linear-gradient(
-            7deg,
-            transparent 0%,
-            #79502b18 48%,
-            #fff0c822 50%,
-            transparent 53%
-        ),
-        linear-gradient(
-            175deg,
-            transparent 0%,
-            #79502b12 72%,
-            #fff0c822 74%,
-            transparent 77%
-        );
-
-    box-shadow: inset 0 0 45px 8px #80532933;
+/* CONTENIDO */
+.parchment > * {
+    position: relative;
+    z-index: 1;
 }
 
 /* CABECERA */
 header {
     text-align: center;
-    border-bottom: 2px solid #70451f;
-    padding: 25px 10px;
+    padding: 55px 20px 35px;
+    border-bottom: 1px solid #243b60;
 }
 
-/* SELLO DE CERA */
+/* LOGOTIPO */
 .seal {
-    width: 135px;
-    height: 135px;
-    margin: 0 auto 22px;
-    border-radius: 50%;
-
-    background:
-        radial-gradient(circle at 35% 30%, #a83e32, #6e1718 65%, #390b10);
-
-    border: 6px double #c49a58;
-
-    box-shadow:
-        0 7px 12px #44200c,
-        inset 0 3px 8px #d77b62,
-        inset 0 -7px 12px #31080b;
+    width: 105px;
+    height: 105px;
+    margin: 0 auto 25px;
+    border-radius: 28px;
 
     display: flex;
-    flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #e8c995;
+
+    background: linear-gradient(145deg, #122b50, #10182d);
+    border: 1px solid #3b8cff;
+
+    box-shadow:
+        0 0 25px #1688ff55,
+        inset 0 0 25px #1688ff22;
+
+    transform: rotate(-5deg);
 }
 
 .seal-letter {
-    font-family: Georgia, serif;
-    font-size: 62px;
-    font-weight: bold;
-    line-height: 1;
-    text-shadow: 2px 3px 2px #350b0b;
-}
-
-.seal-crown {
-    font-size: 19px;
-    line-height: 1;
-}
-
-.seal-stars {
-    font-size: 13px;
-    margin-top: 5px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 55px;
+    font-weight: 800;
+    color: #65baff;
+    text-shadow: 0 0 20px #1688ff;
 }
 
 .logo {
-    font-family: 'UnifrakturCook', cursive;
-    font-size: clamp(55px, 9vw, 105px);
-    font-weight: normal;
-    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(42px, 8vw, 82px);
+    font-weight: 800;
+    letter-spacing: 5px;
+
+    background: linear-gradient(90deg, #ffffff, #63baff, #9b83ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .motto {
-    font-size: 23px;
-    font-style: italic;
-    margin-top: 8px;
+    font-size: 17px;
+    color: #91a8cb;
+    margin-top: 16px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
 }
 
 /* NAVEGACIÓN */
@@ -185,60 +128,66 @@ nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 30px;
-    padding: 20px;
-    border-bottom: 1px solid #70451f;
+    gap: 35px;
+    padding: 22px;
+    border-bottom: 1px solid #243b60;
 }
 
 nav a {
-    color: #28190e;
+    color: #a9bad5;
     text-decoration: none;
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    transition: .3s;
 }
 
 nav a:hover {
-    text-decoration: underline;
+    color: #62b8ff;
+    text-shadow: 0 0 12px #1688ff;
 }
 
 /* PORTADA */
 .hero {
     text-align: center;
-    padding: 65px 15px;
-}
-
-.hero h1 {
-    font-family: 'UnifrakturCook', cursive;
-    font-size: clamp(40px, 7vw, 70px);
-    font-weight: normal;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    max-width: 700px;
-    margin: auto;
-    font-size: 23px;
-    line-height: 1.6;
+    padding: 95px 20px;
 }
 
 .ornament {
-    text-align: center;
-    font-size: 35px;
-    margin: 15px 0;
+    color: #55aaff;
+    font-size: 25px;
+    margin: 20px 0;
+    text-shadow: 0 0 15px #1688ff;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(30px, 6vw, 58px);
+    line-height: 1.3;
+    margin-bottom: 25px;
+    color: #ffffff;
+}
+
+.hero p {
+    max-width: 750px;
+    margin: auto;
+    font-size: 19px;
+    line-height: 1.8;
+    color: #a8b8d3;
 }
 
 /* SECCIONES */
 .section {
-    padding: 45px 15px;
-    border-top: 1px solid #70451f;
+    padding: 65px 25px;
+    border-top: 1px solid #243b60;
 }
 
 .section h2 {
-    font-family: 'UnifrakturCook', cursive;
-    font-size: 42px;
-    font-weight: normal;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(24px, 4vw, 35px);
     text-align: center;
-    margin-bottom: 25px;
+    margin-bottom: 40px;
+    color: #e9f4ff;
 }
 
 /* TARJETAS */
@@ -249,68 +198,92 @@ nav a:hover {
 }
 
 .card {
-    border: 1px solid #70451f;
-    padding: 25px;
+    padding: 32px 25px;
     text-align: center;
+    border: 1px solid #263e66;
+    border-radius: 16px;
 
     background:
-        radial-gradient(ellipse at 20% 20%, #f3dfb2, #ead4a6 75%);
+        linear-gradient(145deg, #14223b, #0d1629);
 
-    box-shadow:
-        3px 4px 8px #8c663c55,
-        inset 0 0 18px #9b713a44;
+    box-shadow: 0 8px 25px #00000033;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    border-color: #399cff;
+    box-shadow: 0 0 25px #1688ff22;
 }
 
 .card h3 {
-    font-family: 'UnifrakturCook', cursive;
-    font-size: 30px;
-    font-weight: normal;
-    margin-bottom: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    margin-bottom: 18px;
+    color: #6bbcff;
 }
 
 .card p {
-    font-size: 19px;
-    line-height: 1.5;
+    font-size: 16px;
+    line-height: 1.7;
+    color: #a9bad5;
 }
 
 .number {
-    font-size: 30px;
-    font-weight: bold;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(20px, 3vw, 27px);
+    font-weight: 700;
+    color: #ffffff;
+    overflow-wrap: anywhere;
 }
 
 /* PIE DE PÁGINA */
 footer {
-    border-top: 2px solid #70451f;
-    padding: 30px 10px;
+    border-top: 1px solid #243b60;
+    padding: 35px 15px;
     text-align: center;
-    font-size: 19px;
+    font-size: 15px;
+    color: #7e94b6;
 }
 
 .notice {
-    font-size: 16px;
+    font-size: 13px;
     text-align: center;
-    margin-top: 25px;
-    font-style: italic;
+    margin-top: 22px;
+    line-height: 1.6;
+    color: #7185a5;
 }
 
 /* MÓVILES */
 @media(max-width: 600px) {
     body {
-        padding: 4px;
+        padding: 5px;
     }
 
     .parchment {
-        margin: 8px;
-        padding: 15px;
-        border-width: 6px;
+        margin: 5px;
+        border-radius: 14px;
+    }
+
+    header {
+        padding: 40px 12px 30px;
     }
 
     nav {
-        gap: 15px;
+        gap: 18px;
+        padding: 18px 10px;
     }
 
     .hero {
-        padding: 40px 10px;
+        padding: 60px 15px;
+    }
+
+    .section {
+        padding: 45px 15px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -322,36 +295,34 @@ footer {
 
 <header>
     <div class="seal">
-        <span class="seal-crown">♛</span>
         <span class="seal-letter">N</span>
-        <span class="seal-stars">✦ ❧ ✦</span>
     </div>
 
-    <div class="logo">NixoCoin</div>
-    <p class="motto">«El futuro también se escribe con tinta»</p>
+    <div class="logo">NIXOCOIN</div>
+    <p class="motto">The Next Digital Era</p>
 </header>
 
 <nav>
-    <a href="#inicio">Inicio</a>
-    <a href="#historia">El proyecto</a>
-    <a href="#datos">Datos</a>
-    <a href="#vision">Nuestra visión</a>
+    <a href="#inicio">INICIO</a>
+    <a href="#historia">EL PROYECTO</a>
+    <a href="#datos">DATOS</a>
+    <a href="#vision">NUESTRA VISIÓN</a>
 </nav>
 
 <main>
 
 <section class="hero" id="inicio">
-    <div class="ornament">✦ ❧ ✦</div>
+    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
 
     <h1>Un nuevo legado digital</h1>
 
     <p>
         Bienvenido a NixoCoin. Un proyecto educativo
-        que une la estética de los antiguos manuscritos
-        con el conocimiento de la tecnología blockchain.
+        que une innovación, diseño y tecnología blockchain
+        para explorar las posibilidades del futuro digital.
     </p>
 
-    <div class="ornament">❦</div>
+    <div class="ornament">✦</div>
 </section>
 
 <section class="section" id="historia">
@@ -361,7 +332,7 @@ footer {
     <div class="cards">
 
         <article class="card">
-            <h3>El origen</h3>
+            <h3>EL ORIGEN</h3>
             <p>
                 NixoCoin nace como un proyecto para explorar
                 el funcionamiento de las monedas digitales.
@@ -369,7 +340,7 @@ footer {
         </article>
 
         <article class="card">
-            <h3>La tecnología</h3>
+            <h3>LA TECNOLOGÍA</h3>
             <p>
                 Utiliza contratos inteligentes escritos
                 en Solidity para aprender sobre blockchain.
@@ -377,7 +348,7 @@ footer {
         </article>
 
         <article class="card">
-            <h3>El propósito</h3>
+            <h3>EL PROPÓSITO</h3>
             <p>
                 Aprender, experimentar y descubrir
                 las posibilidades de la tecnología digital.
@@ -394,17 +365,17 @@ footer {
     <div class="cards">
 
         <article class="card">
-            <h3>Nombre</h3>
+            <h3>NOMBRE</h3>
             <div class="number">NixoCoin</div>
         </article>
 
         <article class="card">
-            <h3>Símbolo</h3>
+            <h3>SÍMBOLO</h3>
             <div class="number">NIX</div>
         </article>
 
         <article class="card">
-            <h3>Suministro inicial</h3>
+            <h3>SUMINISTRO INICIAL</h3>
             <div class="number">1.000.000</div>
             <p>Unidades del contrato educativo.</p>
         </article>
@@ -416,13 +387,13 @@ footer {
 
     <h2>Nuestra visión</h2>
 
-    <p style="text-align:center; font-size:23px; line-height:1.7;">
-        Crear un proyecto que combine historia,
+    <p style="text-align:center; font-size:19px; line-height:1.9; color:#a9bad5;">
+        Crear un proyecto que combine innovación,
         creatividad y tecnología. Porque incluso
-        las ideas del futuro pueden tener raíces en el pasado.
+        las ideas del futuro empiezan con una visión.
     </p>
 
-    <div class="ornament">✧ ❧ ✧</div>
+    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
 
 </section>
 
