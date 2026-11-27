@@ -1,217 +1,274 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NixoCoin | NIX</title>
-    <meta name="description" content="NixoCoin: proyecto educativo de criptomoneda digital.">
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #080d18;
-            color: white;
-        }
+<title>NixoCoin — El futuro también se escribe con tinta</title>
 
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 25px 8%;
-            border-bottom: 1px solid #202b40;
-        }
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-        .logo {
-            font-size: 25px;
-            font-weight: bold;
-            color: #43d9ff;
-        }
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 
-        nav a {
-            color: #c4cede;
-            text-decoration: none;
-            margin-left: 25px;
-        }
+body {
+    background: #21180f;
+    color: #28190e;
+    font-family: 'Cormorant Garamond', serif;
+}
 
-        .hero {
-            text-align: center;
-            padding: 110px 20px 90px;
-        }
+.parchment {
+    max-width: 1250px;
+    margin: 25px auto;
+    padding: 35px;
+    background:
+      radial-gradient(ellipse at center, #f3dfb2 0%, #dfc18a 75%, #b98b50 100%);
+    border: 12px double #70451f;
+    box-shadow: 0 0 35px #000;
+    position: relative;
+}
 
-        .tag {
-            color: #43d9ff;
-            letter-spacing: 3px;
-            font-size: 13px;
-        }
+header {
+    text-align: center;
+    border-bottom: 2px solid #70451f;
+    padding: 25px 10px;
+}
 
-        h1 {
-            font-size: clamp(42px, 7vw, 75px);
-            margin: 25px 0;
-        }
+.logo {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(55px, 9vw, 105px);
+    font-weight: normal;
+    letter-spacing: 2px;
+}
 
-        h1 span {
-            color: #43d9ff;
-        }
+.motto {
+    font-size: 23px;
+    font-style: italic;
+    margin-top: 8px;
+}
 
-        .hero p {
-            color: #aab6c9;
-            font-size: 18px;
-            line-height: 1.7;
-            max-width: 650px;
-            margin: auto;
-        }
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    padding: 20px;
+    border-bottom: 1px solid #70451f;
+}
 
-        .button {
-            display: inline-block;
-            margin-top: 35px;
-            padding: 15px 30px;
-            background: #43d9ff;
-            color: #06111b;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: bold;
-        }
+nav a {
+    color: #28190e;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+}
 
-        section {
-            padding: 65px 8%;
-        }
+nav a:hover {
+    text-decoration: underline;
+}
 
-        .section-title {
-            font-size: 32px;
-            margin-bottom: 30px;
-        }
+.hero {
+    text-align: center;
+    padding: 65px 15px;
+}
 
-        .cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-            gap: 20px;
-        }
+.hero h1 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: clamp(40px, 7vw, 70px);
+    font-weight: normal;
+    margin-bottom: 20px;
+}
 
-        .card {
-            background: #111b2b;
-            border: 1px solid #26354d;
-            border-radius: 14px;
-            padding: 28px;
-        }
+.hero p {
+    max-width: 700px;
+    margin: auto;
+    font-size: 23px;
+    line-height: 1.6;
+}
 
-        .card h3 {
-            color: #43d9ff;
-            margin-bottom: 15px;
-        }
+.ornament {
+    text-align: center;
+    font-size: 35px;
+    margin: 15px 0;
+}
 
-        .card p {
-            color: #aab6c9;
-            line-height: 1.6;
-        }
+.section {
+    padding: 45px 15px;
+    border-top: 1px solid #70451f;
+}
 
-        .number {
-            font-size: 27px;
-            font-weight: bold;
-            margin-bottom: 10px;
-        }
+.section h2 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 42px;
+    font-weight: normal;
+    text-align: center;
+    margin-bottom: 25px;
+}
 
-        .notice {
-            color: #aab6c9;
-            font-size: 13px;
-            margin-top: 20px;
-            line-height: 1.6;
-        }
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 22px;
+}
 
-        footer {
-            text-align: center;
-            padding: 30px;
-            border-top: 1px solid #202b40;
-            color: #8997aa;
-            font-size: 13px;
-        }
+.card {
+    border: 1px solid #70451f;
+    padding: 25px;
+    text-align: center;
+    background: #ead4a6;
+    box-shadow: 3px 4px 8px #8c663c55;
+}
 
-        @media (max-width: 600px) {
-            header {
-                flex-direction: column;
-                gap: 18px;
-            }
+.card h3 {
+    font-family: 'UnifrakturCook', cursive;
+    font-size: 30px;
+    font-weight: normal;
+    margin-bottom: 12px;
+}
 
-            nav a {
-                margin: 0 8px;
-                font-size: 14px;
-            }
-        }
-    </style>
+.card p {
+    font-size: 19px;
+    line-height: 1.5;
+}
+
+.number {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+footer {
+    border-top: 2px solid #70451f;
+    padding: 30px 10px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.notice {
+    font-size: 16px;
+    text-align: center;
+    margin-top: 25px;
+    font-style: italic;
+}
+
+@media(max-width: 600px) {
+    .parchment {
+        margin: 8px;
+        padding: 15px;
+        border-width: 6px;
+    }
+
+    nav {
+        gap: 15px;
+    }
+}
+</style>
 </head>
+
 <body>
+<div class="parchment">
 
-    <header>
-        <div class="logo">NIXOCOIN</div>
-        <nav>
-            <a href="#inicio">Inicio</a>
-            <a href="#proyecto">Proyecto</a>
-            <a href="#datos">Datos</a>
-        </nav>
-    </header>
+<header>
+    <div class="logo">NixoCoin</div>
+    <p class="motto">«El futuro también se escribe con tinta»</p>
+</header>
 
-    <main>
-        <section class="hero" id="inicio">
-            <div class="tag">EL PROYECTO NIX</div>
-            <h1>El futuro digital<br>se llama <span>NIX.</span></h1>
+<nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#historia">El proyecto</a>
+    <a href="#datos">Datos</a>
+    <a href="#vision">Nuestra visión</a>
+</nav>
+
+<main>
+
+<section class="hero" id="inicio">
+    <div class="ornament">✦ ❧ ✦</div>
+    <h1>Un nuevo legado digital</h1>
+    <p>
+        Bienvenido a NixoCoin. Un proyecto educativo
+        que une la estética de los antiguos manuscritos
+        con el conocimiento de la tecnología blockchain.
+    </p>
+    <div class="ornament">❦</div>
+</section>
+
+<section class="section" id="historia">
+    <h2>¿Qué es NixoCoin?</h2>
+
+    <div class="cards">
+        <article class="card">
+            <h3>El origen</h3>
             <p>
-                Bienvenido a NixoCoin, un proyecto educativo
-                dedicado a explorar la tecnología blockchain
-                y el funcionamiento de las monedas digitales.
+                NixoCoin nace como un proyecto para explorar
+                el funcionamiento de las monedas digitales.
             </p>
-            <a class="button" href="#proyecto">Descubrir NixoCoin</a>
-        </section>
+        </article>
 
-        <section id="proyecto">
-            <h2 class="section-title">¿Qué es NixoCoin?</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Blockchain</h3>
-                    <p>Aprende cómo funciona una red digital descentralizada.</p>
-                </div>
-                <div class="card">
-                    <h3>Token NIX</h3>
-                    <p>Un token creado mediante contratos inteligentes en Solidity.</p>
-                </div>
-                <div class="card">
-                    <h3>Tecnología</h3>
-                    <p>Explora las posibilidades de Ethereum y los contratos inteligentes.</p>
-                </div>
-            </div>
-        </section>
-
-        <section id="datos">
-            <h2 class="section-title">Datos del proyecto</h2>
-            <div class="cards">
-                <div class="card">
-                    <h3>Nombre</h3>
-                    <div class="number">NixoCoin</div>
-                </div>
-                <div class="card">
-                    <h3>Símbolo</h3>
-                    <div class="number">NIX</div>
-                </div>
-                <div class="card">
-                    <h3>Suministro inicial</h3>
-                    <div class="number">1.000.000</div>
-                    <p>Unidades NIX en el contrato educativo.</p>
-                </div>
-            </div>
-            <p class="notice">
-                Aviso: NixoCoin es actualmente un proyecto educativo
-                ejecutado en un entorno de pruebas. No tiene un precio
-                de mercado ni representa una inversión.
+        <article class="card">
+            <h3>La tecnología</h3>
+            <p>
+                Utiliza contratos inteligentes escritos
+                en Solidity para aprender sobre blockchain.
             </p>
-        </section>
-    </main>
+        </article>
 
-    <footer>
-        © 2026 NixoCoin · Proyecto educativo
-    </footer>
+        <article class="card">
+            <h3>El propósito</h3>
+            <p>
+                Aprender, experimentar y descubrir
+                las posibilidades de la tecnología digital.
+            </p>
+        </article>
+    </div>
+</section>
 
+<section class="section" id="datos">
+    <h2>Los datos del proyecto</h2>
+
+    <div class="cards">
+        <article class="card">
+            <h3>Nombre</h3>
+            <div class="number">NixoCoin</div>
+        </article>
+
+        <article class="card">
+            <h3>Símbolo</h3>
+            <div class="number">NIX</div>
+        </article>
+
+        <article class="card">
+            <h3>Suministro inicial</h3>
+            <div class="number">1.000.000</div>
+            <p>Unidades del contrato educativo.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section" id="vision">
+    <h2>Nuestra visión</h2>
+    <p style="text-align:center; font-size:23px; line-height:1.7;">
+        Crear un proyecto que combine historia,
+        creatividad y tecnología. Porque incluso
+        las ideas del futuro pueden tener raíces en el pasado.
+    </p>
+    <div class="ornament">✧ ❧ ✧</div>
+</section>
+
+</main>
+
+<footer>
+    NixoCoin · NIX · Proyecto educativo · 2026
+    <p class="notice">
+        Proyecto de aprendizaje en entorno de pruebas.
+        NIX no tiene un precio de mercado ni representa una inversión.
+    </p>
+</footer>
+
+</div>
 </body>
 </html>
