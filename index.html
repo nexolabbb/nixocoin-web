@@ -981,5 +981,114 @@ footer strong {
     </div>
 </footer>
 
+<script>
+const SUPABASE_URL = 'https://hkjjgrpcxjyzpheytzbg.supabase.co';
+
+const SUPABASE_KEY = 'sb_publishable_corazonistascosti@090211';
+
+const db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+);
+
+const message = document.getElementById('auth-message');
+
+async function loadWallet(user) {
+    document.getElementById('user-wallet').style.display = 'block';
+    document.getElementById('user-email').textContent = user.email;
+
+    const { data, error } = await db
+        .from('wallets')
+        .select('balance')
+        .eq('user_id', user.id)
+        .single();
+
+    if (error) {
+        message.textContent = 'No se pudo cargar la cartera.';
+        return;
+    }
+
+    document.getElementById('user-balance').textContent =
+        Number(data.balance).toLocaleString('es-ES') + ' NIX';
+
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('register-form').style.display = 'none';
+}
+
+document.getElementById('register-form')
+.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById('register-email').value;
+    const password = document.getElementById('register-password').value;
+
+    message.textContent = 'Creando tu cuenta...';
+
+    const { data, error } = await db.auth.signUp({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    if (data.session) {
+        message.textContent = '¡Cuenta creada!';
+        await loadWallet(data.user);
+    } else {
+        message.textContent =
+            'Cuenta creada. Revisa tu correo para confirmar el registro.';
+    }
+});
+
+document.getElementById('login-form')
+.addEventListener('submit', async (event) => {
+    event.preventDefault();
+
+    const email = document.getElementById('login-email').value;
+    const password = document.getElementById('login-password').value;
+
+    message.textContent = 'Iniciando sesión...';
+
+    const { data, error } = await db.auth.signInWithPassword({
+        email: email,
+        password: password
+    });
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
+
+    message.textContent = '¡Bienvenido a NixoCoin!';
+    await loadWallet(data.user);
+});
+
+document.getElementById('logout-button')
+.addEventListener('click', async () => {
+    await db.auth.signOut();
+
+    document.getElementById('user-wallet').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+    document.getElementById('register-form').style.display = 'block';
+
+    message.textContent = 'Has cerrado sesión.';
+});
+
+async function checkSession() {
+    const { data } = await db.auth.getSession();
+
+    if (data.session) {
+        await loadWallet(data.session.user);
+    }
+}
+
+checkSession();
+</script>
+</body>
+</html>
+
 </body>
 </html>
