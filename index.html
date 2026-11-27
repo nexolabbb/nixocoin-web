@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NixoCoin | NIX</title>
+    <meta name="description" content="NixoCoin: proyecto educativo de criptomoneda digital.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d18;
+            color: white;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            border-bottom: 1px solid #202b40;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: bold;
+            color: #43d9ff;
+        }
+
+        nav a {
+            color: #c4cede;
+            text-decoration: none;
+            margin-left: 25px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 110px 20px 90px;
+        }
+
+        .tag {
+            color: #43d9ff;
+            letter-spacing: 3px;
+            font-size: 13px;
+        }
+
+        h1 {
+            font-size: clamp(42px, 7vw, 75px);
+            margin: 25px 0;
+        }
+
+        h1 span {
+            color: #43d9ff;
+        }
+
+        .hero p {
+            color: #aab6c9;
+            font-size: 18px;
+            line-height: 1.7;
+            max-width: 650px;
+            margin: auto;
+        }
+
+        .button {
+            display: inline-block;
+            margin-top: 35px;
+            padding: 15px 30px;
+            background: #43d9ff;
+            color: #06111b;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        section {
+            padding: 65px 8%;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: #111b2b;
+            border: 1px solid #26354d;
+            border-radius: 14px;
+            padding: 28px;
+        }
+
+        .card h3 {
+            color: #43d9ff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #aab6c9;
+            line-height: 1.6;
+        }
+
+        .number {
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .notice {
+            color: #aab6c9;
+            font-size: 13px;
+            margin-top: 20px;
+            line-height: 1.6;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #202b40;
+            color: #8997aa;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">NIXOCOIN</div>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#proyecto">Proyecto</a>
+            <a href="#datos">Datos</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="tag">EL PROYECTO NIX</div>
+            <h1>El futuro digital<br>se llama <span>NIX.</span></h1>
+            <p>
+                Bienvenido a NixoCoin, un proyecto educativo
+                dedicado a explorar la tecnología blockchain
+                y el funcionamiento de las monedas digitales.
+            </p>
+            <a class="button" href="#proyecto">Descubrir NixoCoin</a>
+        </section>
+
+        <section id="proyecto">
+            <h2 class="section-title">¿Qué es NixoCoin?</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Blockchain</h3>
+                    <p>Aprende cómo funciona una red digital descentralizada.</p>
+                </div>
+                <div class="card">
+                    <h3>Token NIX</h3>
+                    <p>Un token creado mediante contratos inteligentes en Solidity.</p>
+                </div>
+                <div class="card">
+                    <h3>Tecnología</h3>
+                    <p>Explora las posibilidades de Ethereum y los contratos inteligentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="datos">
+            <h2 class="section-title">Datos del proyecto</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Nombre</h3>
+                    <div class="number">NixoCoin</div>
+                </div>
+                <div class="card">
+                    <h3>Símbolo</h3>
+                    <div class="number">NIX</div>
+                </div>
+                <div class="card">
+                    <h3>Suministro inicial</h3>
+                    <div class="number">1.000.000</div>
+                    <p>Unidades NIX en el contrato educativo.</p>
+                </div>
+            </div>
+            <p class="notice">
+                Aviso: NixoCoin es actualmente un proyecto educativo
+                ejecutado en un entorno de pruebas. No tiene un precio
+                de mercado ni representa una inversión.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 NixoCoin · Proyecto educativo
+    </footer>
+
+</body>
+</html>
