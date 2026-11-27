@@ -17,14 +17,13 @@
 }
 
 body {
-    background:
-        radial-gradient(ellipse at center, #49321e, #21180f 80%);
+    background: #21180f;
     color: #28190e;
     font-family: 'Cormorant Garamond', serif;
     padding: 12px;
 }
 
-/* PERGAMINO ENVEJECIDO */
+/* PERGAMINO MEDIEVAL */
 .parchment {
     max-width: 1250px;
     margin: 15px auto;
@@ -34,21 +33,31 @@ body {
     overflow: hidden;
 
     background-color: #dfc18a;
-    background-image:
-        radial-gradient(ellipse at 12% 18%, #8a592e55 0%, transparent 23%),
-        radial-gradient(ellipse at 88% 12%, #79502b55 0%, transparent 22%),
-        radial-gradient(ellipse at 18% 82%, #70421f66 0%, transparent 25%),
-        radial-gradient(ellipse at 85% 88%, #70421f66 0%, transparent 24%),
-        radial-gradient(ellipse at 50% 50%, #f5e5bd 0%, #e5ca98 58%, #b98b50 100%);
 
-    border: 12px double #70451f;
+    background-image:
+        /* Bordes ligeramente quemados */
+        radial-gradient(ellipse at 0% 0%, #75421f88 0%, transparent 20%),
+        radial-gradient(ellipse at 100% 0%, #75421f88 0%, transparent 20%),
+        radial-gradient(ellipse at 0% 100%, #75421f88 0%, transparent 22%),
+        radial-gradient(ellipse at 100% 100%, #75421f88 0%, transparent 22%),
+
+        /* Manchas de antigüedad */
+        radial-gradient(ellipse at 22% 28%, #9a713d33 0%, transparent 12%),
+        radial-gradient(ellipse at 78% 65%, #80552b33 0%, transparent 15%),
+        radial-gradient(ellipse at 45% 88%, #9b693733 0%, transparent 10%),
+
+        /* Color natural del papel */
+        radial-gradient(ellipse at center, #f3e2bd 0%, #e5ca98 65%, #c59b62 100%);
+
+    border: 10px double #70451f;
+
     box-shadow:
-        0 0 35px #000,
-        inset 0 0 65px #70421f99,
-        inset 0 0 120px #9a693c66;
+        0 0 30px #000,
+        inset 0 0 45px #80532966,
+        inset 0 0 85px #9a693c44;
 }
 
-/* MANCHAS Y FIBRAS DEL PAPEL */
+/* TEXTURA DE FIBRAS */
 .parchment::before {
     content: "";
     position: absolute;
@@ -58,26 +67,24 @@ body {
 
     background-image:
         repeating-linear-gradient(
-            7deg,
+            4deg,
             transparent 0px,
-            #8b63301a 1px,
+            #805b3017 1px,
             transparent 2px,
-            transparent 7px
+            transparent 8px
         ),
         repeating-linear-gradient(
-            94deg,
+            93deg,
             transparent 0px,
             #76502a12 1px,
             transparent 2px,
-            transparent 9px
+            transparent 11px
         ),
-        radial-gradient(ellipse at 25% 35%, #946b3b33 0%, transparent 8%),
-        radial-gradient(ellipse at 72% 62%, #946b3b33 0%, transparent 10%),
-        radial-gradient(ellipse at 45% 88%, #76502a22 0%, transparent 7%);
-    opacity: 0.9;
+        radial-gradient(ellipse at 30% 20%, #8d5c2922 0%, transparent 10%),
+        radial-gradient(ellipse at 75% 80%, #8d5c2922 0%, transparent 12%);
 }
 
-/* BORDES IRREGULARES Y ENVEJECIDOS */
+/* PLIEGUES SUAVES DEL PAPEL */
 .parchment::after {
     content: "";
     position: absolute;
@@ -85,19 +92,30 @@ body {
     z-index: -1;
     pointer-events: none;
 
-    background:
-        linear-gradient(to right,
-            #70421f66,
-            transparent 5%,
-            transparent 95%,
-            #70421f66),
-        linear-gradient(to bottom,
-            #70421f55,
-            transparent 6%,
-            transparent 94%,
-            #70421f66);
+    background-image:
+        linear-gradient(
+            112deg,
+            transparent 0%,
+            #8b633014 34%,
+            #fff0c822 36%,
+            transparent 39%
+        ),
+        linear-gradient(
+            7deg,
+            transparent 0%,
+            #79502b18 48%,
+            #fff0c822 50%,
+            transparent 53%
+        ),
+        linear-gradient(
+            175deg,
+            transparent 0%,
+            #79502b12 72%,
+            #fff0c822 74%,
+            transparent 77%
+        );
 
-    box-shadow: inset 0 0 45px 12px #80532955;
+    box-shadow: inset 0 0 45px 8px #80532933;
 }
 
 /* CABECERA */
@@ -113,13 +131,17 @@ header {
     height: 135px;
     margin: 0 auto 22px;
     border-radius: 50%;
+
     background:
         radial-gradient(circle at 35% 30%, #a83e32, #6e1718 65%, #390b10);
+
     border: 6px double #c49a58;
+
     box-shadow:
         0 7px 12px #44200c,
         inset 0 3px 8px #d77b62,
         inset 0 -7px 12px #31080b;
+
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -230,8 +252,10 @@ nav a:hover {
     border: 1px solid #70451f;
     padding: 25px;
     text-align: center;
+
     background:
         radial-gradient(ellipse at 20% 20%, #f3dfb2, #ead4a6 75%);
+
     box-shadow:
         3px 4px 8px #8c663c55,
         inset 0 0 18px #9b713a44;
@@ -331,9 +355,11 @@ footer {
 </section>
 
 <section class="section" id="historia">
+
     <h2>¿Qué es NixoCoin?</h2>
 
     <div class="cards">
+
         <article class="card">
             <h3>El origen</h3>
             <p>
@@ -357,13 +383,16 @@ footer {
                 las posibilidades de la tecnología digital.
             </p>
         </article>
+
     </div>
 </section>
 
 <section class="section" id="datos">
+
     <h2>Los datos del proyecto</h2>
 
     <div class="cards">
+
         <article class="card">
             <h3>Nombre</h3>
             <div class="number">NixoCoin</div>
@@ -379,10 +408,12 @@ footer {
             <div class="number">1.000.000</div>
             <p>Unidades del contrato educativo.</p>
         </article>
+
     </div>
 </section>
 
 <section class="section" id="vision">
+
     <h2>Nuestra visión</h2>
 
     <p style="text-align:center; font-size:23px; line-height:1.7;">
@@ -392,6 +423,7 @@ footer {
     </p>
 
     <div class="ornament">✧ ❧ ✧</div>
+
 </section>
 
 </main>
