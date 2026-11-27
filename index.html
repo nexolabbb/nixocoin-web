@@ -38,7 +38,43 @@ header {
     border-bottom: 2px solid #70451f;
     padding: 25px 10px;
 }
+.seal {
+    width: 125px;
+    height: 125px;
+    margin: 0 auto 22px;
+    border-radius: 50%;
+    background:
+        radial-gradient(circle at 35% 30%, #a83e32, #6e1718 65%, #390b10);
+    border: 5px double #c49a58;
+    box-shadow:
+        0 7px 12px #44200c,
+        inset 0 3px 8px #d77b62,
+        inset 0 -7px 12px #31080b;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #e8c995;
+    position: relative;
+}
 
+.seal-letter {
+    font-family: Georgia, serif;
+    font-size: 58px;
+    font-weight: bold;
+    line-height: 1;
+    text-shadow: 2px 3px 2px #350b0b;
+}
+
+.seal-crown {
+    font-size: 19px;
+    line-height: 1;
+}
+
+.seal-stars {
+    font-size: 13px;
+    margin-top: 5px;
+}
 .logo {
     font-family: 'UnifrakturCook', cursive;
     font-size: clamp(55px, 9vw, 105px);
