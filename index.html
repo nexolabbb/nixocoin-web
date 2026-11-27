@@ -5,11 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NixoCoin | The Next Digital Era</title>
+<title>NixoCoin | Digital Ecosystem</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root {
+    --green: #a3ff12;
+    --green2: #55e600;
+    --bg: #050805;
+    --panel: #0c130d;
+    --border: #243b20;
+    --muted: #91a18e;
+    --white: #f1f8ef;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -21,269 +31,470 @@ html {
 }
 
 body {
-    background: #070b16;
-    color: #eef4ff;
+    background: var(--bg);
+    color: var(--white);
     font-family: 'Inter', sans-serif;
-    padding: 18px;
+    overflow-x: hidden;
 }
 
-/* FONDO PRINCIPAL */
-.parchment {
-    max-width: 1250px;
-    margin: 15px auto;
-    position: relative;
-    overflow: hidden;
-    border: 1px solid #253b65;
-    border-radius: 22px;
-
-    background:
-        radial-gradient(ellipse at 15% 5%, #123a6744, transparent 35%),
-        radial-gradient(ellipse at 90% 25%, #492b7540, transparent 35%),
-        radial-gradient(ellipse at 50% 100%, #102b5144, transparent 45%),
-        #0a1020;
-
-    box-shadow:
-        0 0 50px #00000088,
-        0 0 35px #1265c522;
-}
-
-.parchment::before {
+body::before {
     content: "";
-    position: absolute;
+    position: fixed;
     inset: 0;
     pointer-events: none;
-    opacity: .25;
-
-    background-image:
-        linear-gradient(#ffffff08 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-
-    background-size: 45px 45px;
+    z-index: -1;
+    background:
+        radial-gradient(circle at 15% 15%, #65ff1018, transparent 30%),
+        radial-gradient(circle at 85% 50%, #39d90012, transparent 35%);
 }
 
-/* CONTENIDO */
-.parchment > * {
-    position: relative;
-    z-index: 1;
-}
-
-/* CABECERA */
-header {
-    text-align: center;
-    padding: 55px 20px 35px;
-    border-bottom: 1px solid #243b60;
-}
-
-/* LOGOTIPO */
-.seal {
-    width: 105px;
-    height: 105px;
-    margin: 0 auto 25px;
-    border-radius: 28px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    background: linear-gradient(145deg, #122b50, #10182d);
-    border: 1px solid #3b8cff;
-
-    box-shadow:
-        0 0 25px #1688ff55,
-        inset 0 0 25px #1688ff22;
-
-    transform: rotate(-5deg);
-}
-
-.seal-letter {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 55px;
-    font-weight: 800;
-    color: #65baff;
-    text-shadow: 0 0 20px #1688ff;
-}
-
-.logo {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(42px, 8vw, 82px);
-    font-weight: 800;
-    letter-spacing: 5px;
-
-    background: linear-gradient(90deg, #ffffff, #63baff, #9b83ff);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-}
-
-.motto {
-    font-size: 17px;
-    color: #91a8cb;
-    margin-top: 16px;
-    letter-spacing: 3px;
-    text-transform: uppercase;
+/* CONTENEDOR */
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
 }
 
 /* NAVEGACIÓN */
 nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #050805eF;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #263d20;
+}
+
+.nav-content {
+    min-height: 82px;
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 35px;
-    padding: 22px;
-    border-bottom: 1px solid #243b60;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
 }
 
-nav a {
-    color: #a9bad5;
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
     text-decoration: none;
-    font-size: 14px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    transition: .3s;
+    color: white;
 }
 
-nav a:hover {
-    color: #62b8ff;
-    text-shadow: 0 0 12px #1688ff;
+.logo {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #193b13, #0b1809);
+    border: 1px solid var(--green);
+    box-shadow: 0 0 18px #8cff123d;
+    transform: rotate(-5deg);
+}
+
+.logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 15px #8cff12;
+}
+
+.brand-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.brand-name span {
+    color: var(--green);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #b6c4b1;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .25s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+}
+
+.nav-status {
+    color: var(--green);
+    font-size: 11px;
+    border: 1px solid #436a2b;
+    padding: 9px 13px;
+    border-radius: 30px;
+    letter-spacing: 1px;
 }
 
 /* PORTADA */
 .hero {
-    text-align: center;
-    padding: 95px 20px;
+    min-height: 640px;
+    display: grid;
+    grid-template-columns: 1.2fr .8fr;
+    align-items: center;
+    gap: 50px;
+    padding-top: 70px;
+    padding-bottom: 70px;
 }
 
-.ornament {
-    color: #55aaff;
-    font-size: 25px;
-    margin: 20px 0;
-    text-shadow: 0 0 15px #1688ff;
+.eyebrow {
+    color: var(--green);
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.eyebrow::before {
+    content: "●";
+    margin-right: 10px;
+    text-shadow: 0 0 12px var(--green);
 }
 
 .hero h1 {
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(30px, 6vw, 58px);
-    line-height: 1.3;
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.15;
+    letter-spacing: -3px;
     margin-bottom: 25px;
-    color: #ffffff;
 }
 
-.hero p {
-    max-width: 750px;
-    margin: auto;
-    font-size: 19px;
-    line-height: 1.8;
-    color: #a8b8d3;
+.hero h1 span {
+    color: var(--green);
+    text-shadow: 0 0 30px #8cff1233;
+}
+
+.hero-description {
+    max-width: 590px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 35px;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.button-primary,
+.button-secondary {
+    padding: 15px 23px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+    transition: .25s;
+}
+
+.button-primary {
+    background: var(--green);
+    color: #071000;
+    box-shadow: 0 0 25px #8cff1233;
+}
+
+.button-primary:hover {
+    background: #c1ff69;
+    transform: translateY(-3px);
+}
+
+.button-secondary {
+    border: 1px solid #45603d;
+    color: white;
+}
+
+.button-secondary:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+/* PANEL DIGITAL */
+.digital-panel {
+    min-height: 390px;
+    position: relative;
+    border: 1px solid #38552b;
+    border-radius: 18px;
+    background:
+        radial-gradient(circle at center, #18320f 0%, #0b160a 45%, #080d08 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 0 50px #8cff1210;
+}
+
+.digital-panel::before,
+.digital-panel::after {
+    content: "";
+    position: absolute;
+    border: 1px solid #8cff122b;
+    border-radius: 50%;
+    width: 280px;
+    height: 280px;
+}
+
+.digital-panel::after {
+    width: 340px;
+    height: 340px;
+    border-style: dashed;
+    animation: rotate 35s linear infinite;
+}
+
+.digital-panel::before {
+    animation: rotate 25s linear infinite reverse;
+}
+
+.big-logo {
+    width: 145px;
+    height: 145px;
+    border: 2px solid var(--green);
+    border-radius: 35px;
+    background: linear-gradient(145deg, #254a14, #071006);
+    display: grid;
+    place-items: center;
+    box-shadow:
+        0 0 30px #8cff1255,
+        inset 0 0 30px #8cff1222;
+    transform: rotate(-5deg);
+    z-index: 2;
+}
+
+.big-logo span {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 100px;
+    font-weight: 900;
+    color: var(--green);
+    text-shadow: 0 0 30px #8cff12;
+}
+
+.panel-label {
+    position: absolute;
+    bottom: 25px;
+    color: #9fb493;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* ESTADÍSTICAS */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    padding-bottom: 80px;
+}
+
+.stat {
+    padding: 25px;
+    background: linear-gradient(145deg, #111b10, #0a100a);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.stat-value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(19px, 3vw, 27px);
+    font-weight: 700;
+    color: var(--green);
+    overflow-wrap: anywhere;
+}
+
+.stat-description {
+    color: #72816e;
+    font-size: 12px;
+    margin-top: 10px;
 }
 
 /* SECCIONES */
-.section {
-    padding: 65px 25px;
-    border-top: 1px solid #243b60;
+section.content-section {
+    padding: 85px 0;
+    border-top: 1px solid #1b2b19;
 }
 
-.section h2 {
+.section-tag {
+    color: var(--green);
     font-family: 'Orbitron', sans-serif;
-    font-size: clamp(24px, 4vw, 35px);
+    font-size: 10px;
+    letter-spacing: 3px;
     text-align: center;
-    margin-bottom: 40px;
-    color: #e9f4ff;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 39px);
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: var(--muted);
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+    line-height: 1.8;
 }
 
 /* TARJETAS */
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 22px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
 }
 
 .card {
-    padding: 32px 25px;
-    text-align: center;
-    border: 1px solid #263e66;
-    border-radius: 16px;
-
-    background:
-        linear-gradient(145deg, #14223b, #0d1629);
-
-    box-shadow: 0 8px 25px #00000033;
+    padding: 30px;
+    border: 1px solid #263c21;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #101a0e, #090e09);
     transition: .3s;
 }
 
 .card:hover {
-    transform: translateY(-6px);
-    border-color: #399cff;
-    box-shadow: 0 0 25px #1688ff22;
+    border-color: #8cff1266;
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px #8cff1210;
+}
+
+.card-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #1c3513;
+    color: var(--green);
+    font-size: 20px;
+    margin-bottom: 25px;
 }
 
 .card h3 {
     font-family: 'Orbitron', sans-serif;
-    font-size: 18px;
-    margin-bottom: 18px;
-    color: #6bbcff;
+    font-size: 15px;
+    margin-bottom: 15px;
 }
 
 .card p {
-    font-size: 16px;
-    line-height: 1.7;
-    color: #a9bad5;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
-.number {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(20px, 3vw, 27px);
-    font-weight: 700;
-    color: #ffffff;
-    overflow-wrap: anywhere;
-}
-
-/* PIE DE PÁGINA */
-footer {
-    border-top: 1px solid #243b60;
-    padding: 35px 15px;
+/* VISIÓN */
+.vision-box {
     text-align: center;
-    font-size: 15px;
-    color: #7e94b6;
+    padding: 55px 30px;
+    border: 1px solid #466a30;
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at center, #24421a55, transparent 70%),
+        #0b120a;
+}
+
+.vision-box h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(25px, 4vw, 38px);
+    margin-bottom: 20px;
+}
+
+.vision-box p {
+    max-width: 700px;
+    margin: auto;
+    color: #a6b69e;
+    line-height: 1.9;
+}
+
+/* PIE */
+footer {
+    border-top: 1px solid #263c21;
+    padding: 35px 0;
+    color: #788874;
+    font-size: 12px;
+    text-align: center;
+}
+
+footer strong {
+    color: var(--green);
 }
 
 .notice {
-    font-size: 13px;
-    text-align: center;
-    margin-top: 22px;
-    line-height: 1.6;
-    color: #7185a5;
+    margin-top: 15px;
+    line-height: 1.7;
 }
 
-/* MÓVILES */
-@media(max-width: 600px) {
-    body {
-        padding: 5px;
-    }
-
-    .parchment {
-        margin: 5px;
-        border-radius: 14px;
-    }
-
-    header {
-        padding: 40px 12px 30px;
-    }
-
-    nav {
-        gap: 18px;
-        padding: 18px 10px;
-    }
-
+/* RESPONSIVE */
+@media(max-width: 800px) {
     .hero {
-        padding: 60px 15px;
+        grid-template-columns: 1fr;
+        padding-top: 65px;
     }
 
-    .section {
-        padding: 45px 15px;
+    .digital-panel {
+        min-height: 330px;
     }
 
     .cards {
         grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 600px) {
+    .nav-content {
+        flex-wrap: wrap;
+        padding: 15px 0;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .nav-links a {
+        font-size: 11px;
+    }
+
+    .nav-status {
+        font-size: 9px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        padding-bottom: 50px;
+    }
+
+    section.content-section {
+        padding: 60px 0;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
     }
 }
 </style>
@@ -291,124 +502,157 @@ footer {
 
 <body>
 
-<div class="parchment">
-
-<header>
-    <div class="seal">
-        <span class="seal-letter">N</span>
-    </div>
-
-    <div class="logo">NIXOCOIN</div>
-    <p class="motto">The Next Digital Era</p>
-</header>
-
 <nav>
-    <a href="#inicio">INICIO</a>
-    <a href="#historia">EL PROYECTO</a>
-    <a href="#datos">DATOS</a>
-    <a href="#vision">NUESTRA VISIÓN</a>
+    <div class="container nav-content">
+
+        <a href="#inicio" class="brand">
+            <div class="logo"><span>N</span></div>
+            <div class="brand-name">NIXO<span>COIN</span></div>
+        </a>
+
+        <div class="nav-links">
+            <a href="#inicio">INICIO</a>
+            <a href="#proyecto">PROYECTO</a>
+            <a href="#datos">DATOS</a>
+            <a href="#vision">VISIÓN</a>
+        </div>
+
+        <div class="nav-status">● SISTEMA EDUCATIVO</div>
+
+    </div>
 </nav>
 
 <main>
 
-<section class="hero" id="inicio">
-    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
+<section class="container hero" id="inicio">
 
-    <h1>Un nuevo legado digital</h1>
+    <div>
+        <div class="eyebrow">WELCOME TO NIXOCOIN</div>
 
-    <p>
-        Bienvenido a NixoCoin. Un proyecto educativo
-        que une innovación, diseño y tecnología blockchain
-        para explorar las posibilidades del futuro digital.
-    </p>
+        <h1>
+            THE FUTURE<br>
+            IS <span>DIGITAL.</span>
+        </h1>
 
-    <div class="ornament">✦</div>
+        <p class="hero-description">
+            Una nueva forma de explorar el universo blockchain.
+            Tecnología, innovación y creatividad reunidas
+            en un proyecto digital llamado NixoCoin.
+        </p>
+
+        <div class="buttons">
+            <a href="#proyecto" class="button-primary">EXPLORAR PROYECTO ↗</a>
+            <a href="#datos" class="button-secondary">VER INFORMACIÓN</a>
+        </div>
+    </div>
+
+    <div class="digital-panel">
+        <div class="big-logo">
+            <span>N</span>
+        </div>
+        <div class="panel-label">NIXOCOIN DIGITAL SYSTEM</div>
+    </div>
+
 </section>
 
-<section class="section" id="historia">
+<div class="container stats" id="datos">
 
-    <h2>¿Qué es NixoCoin?</h2>
+    <div class="stat">
+        <div class="stat-label">TOKEN NAME</div>
+        <div class="stat-value">NixoCoin</div>
+        <div class="stat-description">Nombre del proyecto</div>
+    </div>
 
-    <div class="cards">
+    <div class="stat">
+        <div class="stat-label">TOKEN SYMBOL</div>
+        <div class="stat-value">NIX</div>
+        <div class="stat-description">Símbolo del token</div>
+    </div>
 
-        <article class="card">
-            <h3>EL ORIGEN</h3>
-            <p>
-                NixoCoin nace como un proyecto para explorar
-                el funcionamiento de las monedas digitales.
-            </p>
-        </article>
+    <div class="stat">
+        <div class="stat-label">INITIAL SUPPLY</div>
+        <div class="stat-value">1,000,000</div>
+        <div class="stat-description">Unidades creadas en el contrato educativo</div>
+    </div>
 
-        <article class="card">
-            <h3>LA TECNOLOGÍA</h3>
-            <p>
-                Utiliza contratos inteligentes escritos
-                en Solidity para aprender sobre blockchain.
-            </p>
-        </article>
+</div>
 
-        <article class="card">
-            <h3>EL PROPÓSITO</h3>
-            <p>
-                Aprender, experimentar y descubrir
-                las posibilidades de la tecnología digital.
-            </p>
-        </article>
+<section class="content-section" id="proyecto">
+    <div class="container">
+
+        <div class="section-tag">01 / THE PROJECT</div>
+
+        <h2 class="section-title">¿Qué es NixoCoin?</h2>
+
+        <p class="section-description">
+            Un proyecto educativo para descubrir cómo funciona
+            la tecnología que está transformando el mundo digital.
+        </p>
+
+        <div class="cards">
+
+            <article class="card">
+                <div class="card-icon">◈</div>
+                <h3>BLOCKCHAIN</h3>
+                <p>
+                    Exploramos los fundamentos de blockchain
+                    y el funcionamiento de los registros digitales.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">⌘</div>
+                <h3>SMART CONTRACTS</h3>
+                <p>
+                    Aprendemos a crear contratos inteligentes
+                    mediante Solidity en un entorno de pruebas.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="card-icon">⟡</div>
+                <h3>INNOVACIÓN</h3>
+                <p>
+                    Experimentamos con nuevas ideas y
+                    herramientas para comprender el futuro tecnológico.
+                </p>
+            </article>
+
+        </div>
 
     </div>
 </section>
 
-<section class="section" id="datos">
+<section class="content-section" id="vision">
+    <div class="container">
 
-    <h2>Los datos del proyecto</h2>
+        <div class="vision-box">
+            <div class="section-tag">02 / OUR VISION</div>
 
-    <div class="cards">
+            <h2>BUILD THE NEXT ERA.</h2>
 
-        <article class="card">
-            <h3>NOMBRE</h3>
-            <div class="number">NixoCoin</div>
-        </article>
-
-        <article class="card">
-            <h3>SÍMBOLO</h3>
-            <div class="number">NIX</div>
-        </article>
-
-        <article class="card">
-            <h3>SUMINISTRO INICIAL</h3>
-            <div class="number">1.000.000</div>
-            <p>Unidades del contrato educativo.</p>
-        </article>
+            <p>
+                NixoCoin representa el aprendizaje, la experimentación
+                y la creatividad. Nuestro objetivo es conocer la tecnología
+                blockchain desde dentro y construir una experiencia digital.
+            </p>
+        </div>
 
     </div>
-</section>
-
-<section class="section" id="vision">
-
-    <h2>Nuestra visión</h2>
-
-    <p style="text-align:center; font-size:19px; line-height:1.9; color:#a9bad5;">
-        Crear un proyecto que combine innovación,
-        creatividad y tecnología. Porque incluso
-        las ideas del futuro empiezan con una visión.
-    </p>
-
-    <div class="ornament">✦ ━━━━━━━━━ ✦</div>
-
 </section>
 
 </main>
 
 <footer>
-    NixoCoin · NIX · Proyecto educativo · 2026
+    <div class="container">
+        <strong>NIXOCOIN</strong> · NIX · DIGITAL PROJECT · 2026
 
-    <p class="notice">
-        Proyecto de aprendizaje en entorno de pruebas.
-        NIX no tiene un precio de mercado ni representa una inversión.
-    </p>
+        <p class="notice">
+            Proyecto educativo en entorno de pruebas.
+            NIX no tiene un precio de mercado ni representa una inversión.
+        </p>
+    </div>
 </footer>
-
-</div>
 
 </body>
 </html>
