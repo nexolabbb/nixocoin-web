@@ -26,11 +26,20 @@ body {
     max-width: 1250px;
     margin: 25px auto;
     padding: 35px;
-    background:
-      radial-gradient(ellipse at center, #f3dfb2 0%, #dfc18a 75%, #b98b50 100%);
+
+    background-color: #dfc18a;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, #a8794233 0%, transparent 25%),
+        radial-gradient(ellipse at 85% 75%, #86552d33 0%, transparent 30%),
+        radial-gradient(ellipse at 50% 50%, #f5e5bd 0%, #dfc18a 75%, #b98b50 100%);
+
     border: 12px double #70451f;
-    box-shadow: 0 0 35px #000;
+    box-shadow:
+        0 0 35px #000,
+        inset 0 0 35px #8a572e88;
+
     position: relative;
+    border-radius: 4px;
 }
 
 header {
