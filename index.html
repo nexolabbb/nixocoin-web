@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NixoCoin — El futuro también se escribe con tinta</title>
+<title>NixoCoin | El futuro también se escribe con tinta</title>
 
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -20,41 +20,42 @@ body {
     background: #21180f;
     color: #28190e;
     font-family: 'Cormorant Garamond', serif;
+    padding: 12px;
 }
 
+/* PERGAMINO ENVEJECIDO */
 .parchment {
     max-width: 1250px;
-    margin: 25px auto;
+    margin: 15px auto;
     padding: 35px;
-
     background-color: #dfc18a;
     background-image:
         radial-gradient(ellipse at 15% 20%, #a8794233 0%, transparent 25%),
         radial-gradient(ellipse at 85% 75%, #86552d33 0%, transparent 30%),
         radial-gradient(ellipse at 50% 50%, #f5e5bd 0%, #dfc18a 75%, #b98b50 100%);
-
     border: 12px double #70451f;
-    box-shadow:
-        0 0 35px #000,
-        inset 0 0 35px #8a572e88;
-
+    box-shadow: 0 0 35px #000,
+                inset 0 0 35px #8a572e88;
     position: relative;
     border-radius: 4px;
 }
 
+/* CABECERA */
 header {
     text-align: center;
     border-bottom: 2px solid #70451f;
     padding: 25px 10px;
 }
+
+/* SELLO DE CERA */
 .seal {
-    width: 125px;
-    height: 125px;
+    width: 135px;
+    height: 135px;
     margin: 0 auto 22px;
     border-radius: 50%;
     background:
         radial-gradient(circle at 35% 30%, #a83e32, #6e1718 65%, #390b10);
-    border: 5px double #c49a58;
+    border: 6px double #c49a58;
     box-shadow:
         0 7px 12px #44200c,
         inset 0 3px 8px #d77b62,
@@ -64,12 +65,11 @@ header {
     align-items: center;
     justify-content: center;
     color: #e8c995;
-    position: relative;
 }
 
 .seal-letter {
     font-family: Georgia, serif;
-    font-size: 58px;
+    font-size: 62px;
     font-weight: bold;
     line-height: 1;
     text-shadow: 2px 3px 2px #350b0b;
@@ -84,6 +84,7 @@ header {
     font-size: 13px;
     margin-top: 5px;
 }
+
 .logo {
     font-family: 'UnifrakturCook', cursive;
     font-size: clamp(55px, 9vw, 105px);
@@ -97,6 +98,7 @@ header {
     margin-top: 8px;
 }
 
+/* NAVEGACIÓN */
 nav {
     display: flex;
     justify-content: center;
@@ -117,6 +119,7 @@ nav a:hover {
     text-decoration: underline;
 }
 
+/* PORTADA */
 .hero {
     text-align: center;
     padding: 65px 15px;
@@ -142,6 +145,7 @@ nav a:hover {
     margin: 15px 0;
 }
 
+/* SECCIONES */
 .section {
     padding: 45px 15px;
     border-top: 1px solid #70451f;
@@ -155,6 +159,7 @@ nav a:hover {
     margin-bottom: 25px;
 }
 
+/* TARJETAS */
 .cards {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -186,6 +191,7 @@ nav a:hover {
     font-weight: bold;
 }
 
+/* PIE DE PÁGINA */
 footer {
     border-top: 2px solid #70451f;
     padding: 30px 10px;
@@ -200,6 +206,7 @@ footer {
     font-style: italic;
 }
 
+/* MÓVILES */
 @media(max-width: 600px) {
     .parchment {
         margin: 8px;
@@ -215,16 +222,17 @@ footer {
 </head>
 
 <body>
+
 <div class="parchment">
 
 <header>
-  <div class="seal">
-    <span class="seal-crown">♛</span>
-    <span class="seal-letter">N</span>
-    <span class="seal-stars">✦ ❧ ✦</span>
-</div>
+    <div class="seal">
+        <span class="seal-crown">♛</span>
+        <span class="seal-letter">N</span>
+        <span class="seal-stars">✦ ❧ ✦</span>
+    </div>
 
-<div class="logo">NixoCoin</div>
+    <div class="logo">NixoCoin</div>
     <p class="motto">«El futuro también se escribe con tinta»</p>
 </header>
 
@@ -239,19 +247,24 @@ footer {
 
 <section class="hero" id="inicio">
     <div class="ornament">✦ ❧ ✦</div>
+
     <h1>Un nuevo legado digital</h1>
+
     <p>
         Bienvenido a NixoCoin. Un proyecto educativo
         que une la estética de los antiguos manuscritos
         con el conocimiento de la tecnología blockchain.
     </p>
+
     <div class="ornament">❦</div>
 </section>
 
 <section class="section" id="historia">
+
     <h2>¿Qué es NixoCoin?</h2>
 
     <div class="cards">
+
         <article class="card">
             <h3>El origen</h3>
             <p>
@@ -275,13 +288,16 @@ footer {
                 las posibilidades de la tecnología digital.
             </p>
         </article>
+
     </div>
 </section>
 
 <section class="section" id="datos">
+
     <h2>Los datos del proyecto</h2>
 
     <div class="cards">
+
         <article class="card">
             <h3>Nombre</h3>
             <div class="number">NixoCoin</div>
@@ -297,23 +313,29 @@ footer {
             <div class="number">1.000.000</div>
             <p>Unidades del contrato educativo.</p>
         </article>
+
     </div>
 </section>
 
 <section class="section" id="vision">
+
     <h2>Nuestra visión</h2>
+
     <p style="text-align:center; font-size:23px; line-height:1.7;">
         Crear un proyecto que combine historia,
         creatividad y tecnología. Porque incluso
         las ideas del futuro pueden tener raíces en el pasado.
     </p>
+
     <div class="ornament">✧ ❧ ✧</div>
+
 </section>
 
 </main>
 
 <footer>
     NixoCoin · NIX · Proyecto educativo · 2026
+
     <p class="notice">
         Proyecto de aprendizaje en entorno de pruebas.
         NIX no tiene un precio de mercado ni representa una inversión.
@@ -321,5 +343,6 @@ footer {
 </footer>
 
 </div>
+
 </body>
 </html>
