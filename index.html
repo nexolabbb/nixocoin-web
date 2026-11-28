@@ -731,7 +731,31 @@ async function checkSession() {
         await loadWallet(data.session.user);
     }
 }
+function corregirNixoQuiz() {
+    const respuestas = {
+        q1: 'a',
+        q2: 'a',
+        q3: 'b'
+    };
 
+    let puntos = 0;
+
+    for (const pregunta in respuestas) {
+        const seleccionada = document.querySelector(
+            `input[name="${pregunta}"]:checked`
+        );
+
+        if (seleccionada && seleccionada.value === respuestas[pregunta]) {
+            puntos++;
+        }
+    }
+
+    const resultado = document.getElementById('nixo-quiz-result');
+
+    resultado.textContent =
+        `Has acertado ${puntos} de 3 preguntas. ` +
+        (puntos === 3 ? '¡Excelente trabajo!' : '¡Sigue aprendiendo!');
+}
 checkSession();
 </script>
 
