@@ -4,668 +4,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>NixoCoin | Digital Ecosystem</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
 :root {
-    --green: #a3ff12;
-    --green2: #55e600;
-    --bg: #050805;
-    --panel: #0c130d;
-    --border: #243b20;
-    --muted: #91a18e;
-    --white: #f1f8ef;
-}
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-html {
-    scroll-behavior: smooth;
-}
-
-body {
-    background: var(--bg);
-    color: var(--white);
-    font-family: 'Inter', sans-serif;
-    overflow-x: hidden;
-}
-
-body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-    z-index: -1;
-    background:
-        radial-gradient(circle at 15% 15%, #65ff1018, transparent 30%),
-        radial-gradient(circle at 85% 50%, #39d90012, transparent 35%);
-}
-
-.container {
-    width: min(1200px, 92%);
-    margin: auto;
-}
-
-/* NAVEGACIÓN */
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: #050805ef;
-    backdrop-filter: blur(15px);
-    border-bottom: 1px solid #263d20;
-}
-
-.nav-content {
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    text-decoration: none;
-    color: white;
-}
-
-.logo {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #193b13, #0b1809);
-    border: 1px solid var(--green);
-    box-shadow: 0 0 18px #8cff123d;
-    transform: rotate(-5deg);
-}
-
-.logo span {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 27px;
-    font-weight: 900;
-    color: var(--green);
-    text-shadow: 0 0 15px #8cff12;
-}
-
-.brand-name {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 19px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.brand-name span {
-    color: var(--green);
-}
-
-.nav-links {
-    display: flex;
-    gap: 24px;
-    align-items: center;
-    flex-wrap: wrap;
-}
-
-.nav-links a {
-    text-decoration: none;
-    color: #b6c4b1;
-    font-size: 12px;
-    font-weight: 600;
-    transition: .25s;
-}
-
-.nav-links a:hover {
-    color: var(--green);
-}
-
-.nav-status {
-    color: var(--green);
-    font-size: 10px;
-    border: 1px solid #436a2b;
-    padding: 9px 13px;
-    border-radius: 30px;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-/* PORTADA */
-.hero {
-    min-height: 640px;
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    align-items: center;
-    gap: 50px;
-    padding-top: 70px;
-    padding-bottom: 70px;
-}
-
-.eyebrow {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 11px;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.eyebrow::before {
-    content: "●";
-    margin-right: 10px;
-    text-shadow: 0 0 12px var(--green);
-}
-
-.hero h1 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(42px, 6vw, 75px);
-    line-height: 1.15;
-    letter-spacing: -3px;
-    margin-bottom: 25px;
-}
-
-.hero h1 span {
-    color: var(--green);
-    text-shadow: 0 0 30px #8cff1233;
-}
-
-.hero-description {
-    max-width: 590px;
-    color: var(--muted);
-    font-size: 17px;
-    line-height: 1.9;
-    margin-bottom: 35px;
-}
-
-.buttons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-}
-
-.button-primary,
-.button-secondary {
-    padding: 15px 23px;
-    border-radius: 7px;
-    text-decoration: none;
-    font-size: 13px;
-    font-weight: 800;
-    transition: .25s;
-}
-
-.button-primary {
-    background: var(--green);
-    color: #071000;
-    box-shadow: 0 0 25px #8cff1233;
-}
-
-.button-primary:hover {
-    background: #c1ff69;
-    transform: translateY(-3px);
-}
-
-.button-secondary {
-    border: 1px solid #45603d;
-    color: white;
-}
-
-.button-secondary:hover {
-    border-color: var(--green);
-    color: var(--green);
-}
-
-/* PANEL DIGITAL */
-.digital-panel {
-    min-height: 390px;
-    position: relative;
-    border: 1px solid #38552b;
-    border-radius: 18px;
-    background:
-        radial-gradient(circle at center, #18320f 0%, #0b160a 45%, #080d08 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    box-shadow: 0 0 50px #8cff1210;
-}
-
-.digital-panel::before,
-.digital-panel::after {
-    content: "";
-    position: absolute;
-    border: 1px solid #8cff122b;
-    border-radius: 50%;
-    width: 280px;
-    height: 280px;
-}
-
-.digital-panel::after {
-    width: 340px;
-    height: 340px;
-    border-style: dashed;
-    animation: rotate 35s linear infinite;
-}
-
-.digital-panel::before {
-    animation: rotate 25s linear infinite reverse;
-}
-
-.big-logo {
-    width: 145px;
-    height: 145px;
-    border: 2px solid var(--green);
-    border-radius: 35px;
-    background: linear-gradient(145deg, #254a14, #071006);
-    display: grid;
-    place-items: center;
-    box-shadow:
-        0 0 30px #8cff1255,
-        inset 0 0 30px #8cff1222;
-    transform: rotate(-5deg);
-    z-index: 2;
-}
-
-.big-logo span {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 100px;
-    font-weight: 900;
-    color: var(--green);
-    text-shadow: 0 0 30px #8cff12;
-}
-
-.panel-label {
-    position: absolute;
-    bottom: 25px;
-    color: #9fb493;
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-}
-
-@keyframes rotate {
-    from { transform: rotate(0deg); }
-    to { transform: rotate(360deg); }
-}
-
-/* ESTADÍSTICAS */
-.stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 15px;
-    padding-bottom: 80px;
-}
-
-.stat {
-    padding: 25px;
-    background: linear-gradient(145deg, #111b10, #0a100a);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-}
-
-.stat-label {
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
-}
-
-.stat-value {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(19px, 3vw, 27px);
-    font-weight: 700;
-    color: var(--green);
-    overflow-wrap: anywhere;
-}
-
-.stat-description {
-    color: #72816e;
-    font-size: 12px;
-    margin-top: 10px;
-}
-
-/* SECCIONES */
-section.content-section {
-    padding: 85px 0;
-    border-top: 1px solid #1b2b19;
-}
-
-.section-tag {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 10px;
-    letter-spacing: 3px;
-    text-align: center;
-    margin-bottom: 15px;
-}
-
-.section-title {
-    text-align: center;
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(25px, 4vw, 39px);
-    margin-bottom: 15px;
-}
-
-.section-description {
-    color: var(--muted);
-    text-align: center;
-    max-width: 650px;
-    margin: 0 auto 45px;
-    line-height: 1.8;
-}
-
-/* TARJETAS */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
-}
-
-.card {
-    padding: 30px;
-    border: 1px solid #263c21;
-    border-radius: 12px;
-    background: linear-gradient(145deg, #101a0e, #090e09);
-    transition: .3s;
-}
-
-.card:hover {
-    border-color: #8cff1266;
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px #8cff1210;
-}
-
-.card-icon {
-    width: 43px;
-    height: 43px;
-    display: grid;
-    place-items: center;
-    border-radius: 10px;
-    background: #1c3513;
-    color: var(--green);
-    font-size: 20px;
-    margin-bottom: 25px;
-}
-
-.card h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 15px;
-    margin-bottom: 15px;
-}
-
-.card p {
-    color: var(--muted);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* DASHBOARD */
-.dashboard {
-    padding: 85px 0;
-    border-top: 1px solid #1b2b19;
-}
-
-.dashboard-heading {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 35px;
-}
-
-.dashboard-heading h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(24px, 4vw, 35px);
-}
-
-.demo-badge {
-    border: 1px solid #638d32;
-    color: var(--green);
-    background: #182b10;
-    border-radius: 30px;
-    padding: 9px 14px;
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 25px;
-}
-
-.dashboard-card {
-    background: linear-gradient(145deg, #111b10, #090e09);
-    border: 1px solid #263c21;
-    border-radius: 13px;
-    padding: 25px;
-}
-
-.dashboard-card p {
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 15px;
-}
-
-.dashboard-card h3 {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(20px, 3vw, 28px);
-    overflow-wrap: anywhere;
-}
-
-.dashboard-card small {
-    display: block;
-    margin-top: 12px;
-    color: #71816d;
-    font-size: 11px;
-}
-
-.dashboard-bottom {
-    display: grid;
-    grid-template-columns: 1.2fr .8fr;
-    gap: 18px;
-}
-
-.dashboard-box {
-    background: linear-gradient(145deg, #101a0e, #090e09);
-    border: 1px solid #263c21;
-    border-radius: 13px;
-    padding: 27px;
-    min-width: 0;
-}
-
-.dashboard-box h3 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: 14px;
-    margin-bottom: 25px;
-}
-
-/* GRÁFICA SIMULADA */
-.chart {
-    height: 190px;
-    position: relative;
-    display: flex;
-    align-items: end;
-    gap: 12px;
-    padding: 10px 5px 25px;
-    border-bottom: 1px solid #34452e;
-    background: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 45px,
-        #ffffff0b 46px
-    );
-}
-
-.bar {
-    flex: 1;
-    min-width: 5px;
-    background: linear-gradient(to top, #387e12, #a3ff12);
-    border-radius: 5px 5px 0 0;
-    box-shadow: 0 0 12px #8cff1233;
-}
-
-.chart-labels {
-    display: flex;
-    justify-content: space-between;
-    color: #788874;
-    font-size: 10px;
-    margin-top: 12px;
-}
-
-/* MOVIMIENTOS */
-.movement {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 14px 0;
-    border-bottom: 1px solid #243320;
-}
-
-.movement:last-child {
-    border-bottom: none;
-}
-
-.movement-info strong {
-    display: block;
-    font-size: 13px;
-    margin-bottom: 5px;
-}
-
-.movement-info small {
-    color: #788874;
-    font-size: 10px;
-}
-
-.movement-amount {
-    color: var(--green);
-    font-family: 'Orbitron', sans-serif;
-    font-size: 12px;
-    white-space: nowrap;
-}
-
-/* VISIÓN */
-.vision-box {
-    text-align: center;
-    padding: 55px 30px;
-    border: 1px solid #466a30;
-    border-radius: 16px;
-    background:
-        radial-gradient(ellipse at center, #24421a55, transparent 70%),
-        #0b120a;
-}
-
-.vision-box h2 {
-    font-family: 'Orbitron', sans-serif;
-    font-size: clamp(25px, 4vw, 38px);
-    margin-bottom: 20px;
-}
-
-.vision-box p {
-    max-width: 700px;
-    margin: auto;
-    color: #a6b69e;
-    line-height: 1.9;
-}
-
-/* PIE */
-footer {
-    border-top: 1px solid #263c21;
-    padding: 35px 0;
-    color: #788874;
-    font-size: 12px;
-    text-align: center;
-}
-
-footer strong {
-    color: var(--green);
-}
-
-.notice {
-    margin-top: 15px;
-    line-height: 1.7;
-}
-
-/* MÓVILES */
-@media(max-width: 800px) {
-    .hero {
-        grid-template-columns: 1fr;
-        padding-top: 65px;
-    }
-
-    .digital-panel {
-        min-height: 330px;
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    .dashboard-bottom {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media(max-width: 600px) {
-    .nav-content {
-        flex-wrap: wrap;
-        padding: 15px 0;
-    }
-
-    .nav-links {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: 8px;
-    }
-
-    .nav-links a {
-        font-size: 10px;
-    }
-
-    .nav-status {
-        font-size: 9px;
-    }
-
-    .stats,
-    .dashboard-grid {
-        grid-template-columns: 1fr;
-        padding-bottom: 50px;
-    }
-
-    section.content-section,
-    .dashboard {
-        padding: 60px 0;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .dashboard-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
+    --green:#a3ff12;
+    --green2:#55e600;
+    --bg:#050805;
+    --panel:#0c130d;
+    --border:#243b20;
+    --muted:#91a18e;
+    --white:#f1f8ef;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Inter',sans-serif;overflow-x:hidden}
+body::before{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;
+    background:radial-gradient(circle at 15% 15%,#65ff1018,transparent 30%),radial-gradient(circle at 85% 50%,#39d90012,transparent 35%)
+}
+.container{width:min(1200px,92%);margin:auto}
+nav{position:sticky;top:0;z-index:20;background:#050805ef;backdrop-filter:blur(15px);border-bottom:1px solid #263d20}
+.nav-content{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:25px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;color:white}
+.logo{width:43px;height:43px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(145deg,#193b13,#0b1809);border:1px solid var(--green);box-shadow:0 0 18px #8cff123d;transform:rotate(-5deg)}
+.logo span{font-family:'Orbitron',sans-serif;font-size:27px;font-weight:900;color:var(--green);text-shadow:0 0 15px #8cff12}
+.brand-name{font-family:'Orbitron',sans-serif;font-size:19px;font-weight:800;letter-spacing:2px}
+.brand-name span{color:var(--green)}
+.nav-links{display:flex;gap:24px;align-items:center;flex-wrap:wrap}
+.nav-links a{text-decoration:none;color:#b6c4b1;font-size:12px;font-weight:600;transition:.25s}
+.nav-links a:hover{color:var(--green)}
+.nav-status{color:var(--green);font-size:10px;border:1px solid #436a2b;padding:9px 13px;border-radius:30px;letter-spacing:1px;white-space:nowrap}
+
+.hero{min-height:640px;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:50px;padding:70px 0}
+.eyebrow{color:var(--green);font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:3px;margin-bottom:25px}
+.eyebrow::before{content:"●";margin-right:10px;text-shadow:0 0 12px var(--green)}
+.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(42px,6vw,75px);line-height:1.15;letter-spacing:-3px;margin-bottom:25px}
+.hero h1 span{color:var(--green);text-shadow:0 0 30px #8cff1233}
+.hero-description{max-width:590px;color:var(--muted);font-size:17px;line-height:1.9;margin-bottom:35px}
+.buttons{display:flex;flex-wrap:wrap;gap:14px}
+.button-primary,.button-secondary{padding:15px 23px;border-radius:7px;text-decoration:none;font-size:13px;font-weight:800;transition:.25s}
+.button-primary{background:var(--green);color:#071000;box-shadow:0 0 25px #8cff1233}
+.button-primary:hover{background:#c1ff69;transform:translateY(-3px)}
+.button-secondary{border:1px solid #45603d;color:white}
+.button-secondary:hover{border-color:var(--green);color:var(--green)}
+
+.digital-panel{min-height:390px;position:relative;border:1px solid #38552b;border-radius:18px;background:radial-gradient(circle at center,#18320f 0%,#0b160a 45%,#080d08 100%);display:flex;align-items:center;justify-content:center;overflow:hidden;box-shadow:0 0 50px #8cff1210}
+.digital-panel::before,.digital-panel::after{content:"";position:absolute;border:1px solid #8cff122b;border-radius:50%;width:280px;height:280px}
+.digital-panel::after{width:340px;height:340px;border-style:dashed;animation:rotate 35s linear infinite}
+.digital-panel::before{animation:rotate 25s linear infinite reverse}
+.big-logo{width:145px;height:145px;border:2px solid var(--green);border-radius:35px;background:linear-gradient(145deg,#254a14,#071006);display:grid;place-items:center;box-shadow:0 0 30px #8cff1255,inset 0 0 30px #8cff1222;transform:rotate(-5deg);z-index:2}
+.big-logo span{font-family:'Orbitron',sans-serif;font-size:100px;font-weight:900;color:var(--green);text-shadow:0 0 30px #8cff12}
+.panel-label{position:absolute;bottom:25px;color:#9fb493;font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:3px}
+@keyframes rotate{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;padding-bottom:80px}
+.stat{padding:25px;background:linear-gradient(145deg,#111b10,#0a100a);border:1px solid var(--border);border-radius:12px}
+.stat-label{color:var(--muted);font-size:11px;letter-spacing:2px;margin-bottom:15px}
+.stat-value{font-family:'Orbitron',sans-serif;font-size:clamp(19px,3vw,27px);font-weight:700;color:var(--green);overflow-wrap:anywhere}
+.stat-description{color:#72816e;font-size:12px;margin-top:10px}
+
+section.content-section{padding:85px 0;border-top:1px solid #1b2b19}
+.section-tag{color:var(--green);font-family:'Orbitron',sans-serif;font-size:10px;letter-spacing:3px;text-align:center;margin-bottom:15px}
+.section-title{text-align:center;font-family:'Orbitron',sans-serif;font-size:clamp(25px,4vw,39px);margin-bottom:15px}
+.section-description{color:var(--muted);text-align:center;max-width:650px;margin:0 auto 45px;line-height:1.8}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{padding:30px;border:1px solid #263c21;border-radius:12px;background:linear-gradient(145deg,#101a0e,#090e09);transition:.3s}
+.card:hover{border-color:#8cff1266;transform:translateY(-5px);box-shadow:0 12px 30px #8cff1210}
+.card-icon{width:43px;height:43px;display:grid;place-items:center;border-radius:10px;background:#1c3513;color:var(--green);font-size:20px;margin-bottom:25px}
+.card h3{font-family:'Orbitron',sans-serif;font-size:15px;margin-bottom:15px}
+.card p{color:var(--muted);font-size:14px;line-height:1.8}
+
+.dashboard{padding:85px 0;border-top:1px solid #1b2b19}
+.dashboard-heading{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:35px}
+.dashboard-heading h2{font-family:'Orbitron',sans-serif;font-size:clamp(24px,4vw,35px)}
+.demo-badge{border:1px solid #638d32;color:var(--green);background:#182b10;border-radius:30px;padding:9px 14px;font-size:10px;letter-spacing:1px}
+.dashboard-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:25px}
+.dashboard-card{background:linear-gradient(145deg,#111b10,#090e09);border:1px solid #263c21;border-radius:13px;padding:25px}
+.dashboard-card p{color:var(--muted);font-size:12px;margin-bottom:15px}
+.dashboard-card h3{color:var(--green);font-family:'Orbitron',sans-serif;font-size:clamp(20px,3vw,28px);overflow-wrap:anywhere}
+.dashboard-card small{display:block;margin-top:12px;color:#71816d;font-size:11px}
+.dashboard-bottom{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.dashboard-box{background:linear-gradient(145deg,#101a0e,#090e09);border:1px solid #263c21;border-radius:13px;padding:27px;min-width:0}
+.dashboard-box h3{font-family:'Orbitron',sans-serif;font-size:14px;margin-bottom:25px}
+.chart{height:190px;position:relative;display:flex;align-items:end;gap:12px;padding:10px 5px 25px;border-bottom:1px solid #34452e;background:repeating-linear-gradient(to bottom,transparent 0px,transparent 45px,#ffffff0b 46px)}
+.bar{flex:1;min-width:5px;background:linear-gradient(to top,#387e12,#a3ff12);border-radius:5px 5px 0 0;box-shadow:0 0 12px #8cff1233}
+.chart-labels{display:flex;justify-content:space-between;color:#788874;font-size:10px;margin-top:12px}
+.movement{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid #243320}
+.movement:last-child{border-bottom:none}
+.movement-info strong{display:block;font-size:13px;margin-bottom:5px}
+.movement-info small{color:#788874;font-size:10px}
+.movement-amount{color:var(--green);font-family:'Orbitron',sans-serif;font-size:12px;white-space:nowrap}
+
+.vision-box{text-align:center;padding:55px 30px;border:1px solid #466a30;border-radius:16px;background:radial-gradient(ellipse at center,#24421a55,transparent 70%),#0b120a}
+.vision-box h2{font-family:'Orbitron',sans-serif;font-size:clamp(25px,4vw,38px);margin-bottom:20px}
+.vision-box p{max-width:700px;margin:auto;color:#a6b69e;line-height:1.9}
+
+footer{border-top:1px solid #263c21;padding:35px 0;color:#788874;font-size:12px;text-align:center}
+footer strong{color:var(--green)}
+.notice{margin-top:15px;line-height:1.7}
+
+#movements-list{margin-top:15px}
+.history-item{padding:15px;margin-top:10px;border-bottom:1px solid #243320;overflow-wrap:anywhere}
+.history-item strong{display:block;font-size:13px;margin-bottom:8px}
+.history-item p{margin:5px 0;color:#a6b69e;font-size:12px}
+.history-item small{color:#788874;font-size:10px}
+.received{color:var(--green)!important}
+.sent{color:#ffb36b!important}
+.auth-input{width:100%;padding:14px;margin-bottom:12px;background:#080e08;color:white;border:1px solid #263c21;border-radius:6px}
+.auth-input:focus{outline:1px solid var(--green)}
+.auth-button{width:100%;padding:14px;background:var(--green);color:#071000;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.auth-button:hover{background:#c1ff69}
+.auth-message{margin-top:20px;color:var(--green);line-height:1.6}
+
+@media(max-width:800px){
+.hero{grid-template-columns:1fr;padding-top:65px}
+.digital-panel{min-height:330px}
+.cards{grid-template-columns:1fr}
+.dashboard-bottom{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.nav-content{flex-wrap:wrap;padding:15px 0}
+.nav-links{order:3;width:100%;justify-content:space-between;gap:8px}
+.nav-links a{font-size:10px}
+.nav-status{font-size:9px}
+.stats,.dashboard-grid{grid-template-columns:1fr}
+.stats{padding-bottom:50px}
+section.content-section,.dashboard{padding:60px 0}
+.hero h1{letter-spacing:-2px}
+.dashboard-heading{align-items:flex-start;flex-direction:column}
 }
 </style>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 
 <body>
 
 <nav>
     <div class="container nav-content">
-
         <a href="#inicio" class="brand">
             <div class="logo"><span>N</span></div>
             <div class="brand-name">NIXO<span>COIN</span></div>
@@ -677,25 +155,19 @@ footer strong {
             <a href="#datos">DATOS</a>
             <a href="#dashboard">DASHBOARD</a>
             <a href="#vision">VISIÓN</a>
+            <a href="#cuenta">CUENTA</a>
         </div>
 
         <div class="nav-status">● SISTEMA EDUCATIVO</div>
-
     </div>
 </nav>
 
 <main>
 
-<!-- PORTADA -->
 <section class="container hero" id="inicio">
-
     <div>
         <div class="eyebrow">WELCOME TO NIXOCOIN</div>
-
-        <h1>
-            THE FUTURE<br>
-            IS <span>DIGITAL.</span>
-        </h1>
+        <h1>THE FUTURE<br>IS <span>DIGITAL.</span></h1>
 
         <p class="hero-description">
             Una nueva forma de explorar el universo blockchain.
@@ -710,17 +182,12 @@ footer strong {
     </div>
 
     <div class="digital-panel">
-        <div class="big-logo">
-            <span>N</span>
-        </div>
+        <div class="big-logo"><span>N</span></div>
         <div class="panel-label">NIXOCOIN DIGITAL SYSTEM</div>
     </div>
-
 </section>
 
-<!-- ESTADÍSTICAS -->
 <div class="container stats" id="datos">
-
     <div class="stat">
         <div class="stat-label">TOKEN NAME</div>
         <div class="stat-value">NixoCoin</div>
@@ -738,15 +205,11 @@ footer strong {
         <div class="stat-value">1,000,000</div>
         <div class="stat-description">Unidades creadas en el contrato educativo</div>
     </div>
-
 </div>
 
-<!-- PROYECTO -->
 <section class="content-section" id="proyecto">
     <div class="container">
-
         <div class="section-tag">01 / THE PROJECT</div>
-
         <h2 class="section-title">¿Qué es NixoCoin?</h2>
 
         <p class="section-description">
@@ -755,43 +218,29 @@ footer strong {
         </p>
 
         <div class="cards">
-
             <article class="card">
                 <div class="card-icon">◈</div>
                 <h3>BLOCKCHAIN</h3>
-                <p>
-                    Exploramos los fundamentos de blockchain
-                    y el funcionamiento de los registros digitales.
-                </p>
+                <p>Exploramos los fundamentos de blockchain y el funcionamiento de los registros digitales.</p>
             </article>
 
             <article class="card">
                 <div class="card-icon">⌘</div>
                 <h3>SMART CONTRACTS</h3>
-                <p>
-                    Aprendemos a crear contratos inteligentes
-                    mediante Solidity en un entorno de pruebas.
-                </p>
+                <p>Aprendemos a crear contratos inteligentes mediante Solidity en un entorno de pruebas.</p>
             </article>
 
             <article class="card">
                 <div class="card-icon">⟡</div>
                 <h3>INNOVACIÓN</h3>
-                <p>
-                    Experimentamos con nuevas ideas y
-                    herramientas para comprender el futuro tecnológico.
-                </p>
+                <p>Experimentamos con nuevas ideas y herramientas para comprender el futuro tecnológico.</p>
             </article>
-
         </div>
-
     </div>
 </section>
 
-<!-- DASHBOARD -->
 <section class="dashboard" id="dashboard">
     <div class="container">
-
         <div class="section-tag">02 / CONTROL CENTER</div>
 
         <div class="dashboard-heading">
@@ -800,7 +249,6 @@ footer strong {
         </div>
 
         <div class="dashboard-grid">
-
             <div class="dashboard-card">
                 <p>SALDO DE DEMOSTRACIÓN</p>
                 <h3>2.500 NIX</h3>
@@ -818,11 +266,9 @@ footer strong {
                 <h3>03</h3>
                 <small>Registros ficticios</small>
             </div>
-
         </div>
 
         <div class="dashboard-bottom">
-
             <div class="dashboard-box">
                 <h3>EVOLUCIÓN VISUAL SIMULADA</h3>
 
@@ -876,21 +322,15 @@ footer strong {
                     </div>
                     <div class="movement-amount">+2.200 NIX</div>
                 </div>
-
             </div>
-
         </div>
-
     </div>
 </section>
 
-<!-- VISIÓN -->
 <section class="content-section" id="vision">
     <div class="container">
-
         <div class="vision-box">
             <div class="section-tag">03 / OUR VISION</div>
-
             <h2>BUILD THE NEXT ERA.</h2>
 
             <p>
@@ -899,16 +339,14 @@ footer strong {
                 blockchain desde dentro y construir una experiencia digital.
             </p>
         </div>
-
     </div>
 </section>
-
-</main>
 
 <section class="content-section" id="cuenta">
     <div class="container">
         <div class="section-tag">04 / USER ACCESS</div>
         <h2 class="section-title">Tu cuenta NixoCoin</h2>
+
         <p class="section-description">
             Accede a tu cartera personal de demostración.
         </p>
@@ -917,18 +355,13 @@ footer strong {
             <h3>INICIAR SESIÓN</h3>
 
             <form id="login-form">
-                <input id="login-email" type="email"
-                    placeholder="Tu correo electrónico"
-                    required style="width:100%;padding:14px;margin-bottom:12px;">
+                <input id="login-email" type="email" class="auth-input"
+                    placeholder="Tu correo electrónico" required>
 
-                <input id="login-password" type="password"
-                    placeholder="Tu contraseña de NixoCoin"
-                    required style="width:100%;padding:14px;margin-bottom:15px;">
+                <input id="login-password" type="password" class="auth-input"
+                    placeholder="Tu contraseña de NixoCoin" required>
 
-                <button type="submit"
-                    style="width:100%;padding:14px;background:#a3ff12;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">
-                    ENTRAR
-                </button>
+                <button type="submit" class="auth-button">ENTRAR</button>
             </form>
 
             <div style="height:1px;background:#263c21;margin:25px 0;"></div>
@@ -936,44 +369,43 @@ footer strong {
             <h3>CREAR UNA CUENTA</h3>
 
             <form id="register-form">
-                <input id="register-email" type="email"
-                    placeholder="Tu correo electrónico"
-                    required style="width:100%;padding:14px;margin-bottom:12px;">
+                <input id="register-email" type="email" class="auth-input"
+                    placeholder="Tu correo electrónico" required>
 
-                <input id="register-password" type="password"
-                    placeholder="Crea una contraseña"
-                    minlength="8" required
-                    style="width:100%;padding:14px;margin-bottom:15px;">
+                <input id="register-password" type="password" class="auth-input"
+                    placeholder="Crea una contraseña" minlength="8" required>
 
-                <button type="submit"
-                    style="width:100%;padding:14px;background:#a3ff12;border:0;border-radius:6px;font-weight:bold;cursor:pointer;">
-                    REGISTRARME
-                </button>
+                <button type="submit" class="auth-button">REGISTRARME</button>
             </form>
 
-            <p id="auth-message" style="margin-top:20px;color:#a3ff12;"></p>
+            <p id="auth-message" class="auth-message"></p>
         </div>
 
         <div id="user-wallet" style="display:none;max-width:500px;margin:25px auto;">
             <div class="dashboard-card">
                 <p>CUENTA CONECTADA</p>
                 <h3 id="user-email"></h3>
+
                 <p style="margin-top:20px;">TU SALDO DE DEMOSTRACIÓN</p>
                 <h3 id="user-balance">0 NIX</h3>
+
                 <div id="movements-panel" style="margin-top:25px;">
-    <h3>HISTORIAL DE MOVIMIENTOS</h3>
-    <div id="movements-list">
-        <p>Los movimientos aparecerán aquí.</p>
-    </div>
-</div>
+                    <h3>HISTORIAL DE MOVIMIENTOS</h3>
+                    <div id="movements-list">
+                        <p>Los movimientos aparecerán aquí.</p>
+                    </div>
+                </div>
+
                 <button id="logout-button"
-                    style="margin-top:20px;padding:12px;background:#a3ff12;border:0;border-radius:6px;cursor:pointer;">
+                    style="margin-top:20px;padding:12px;background:#a3ff12;color:#071000;border:0;border-radius:6px;cursor:pointer;font-weight:bold;">
                     CERRAR SESIÓN
                 </button>
             </div>
         </div>
     </div>
 </section>
+
+</main>
 
 <footer>
     <div class="container">
@@ -989,7 +421,6 @@ footer strong {
 
 <script>
 const SUPABASE_URL = 'https://hkjjgrpcxjyzpheytzbg.supabase.co';
-
 const SUPABASE_KEY = 'sb_publishable_tBG1nIjCHdPstWEQHC0Ozw_8oIRKxg6';
 
 const db = window.supabase.createClient(
@@ -1019,8 +450,67 @@ async function loadWallet(user) {
 
     document.getElementById('login-form').style.display = 'none';
     document.getElementById('register-form').style.display = 'none';
+
+    // Consultar movimientos del usuario conectado
+    const { data: movements, error: movementsError } = await db
+        .from('movements')
+        .select('movement_type, amount, description, created_at')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false })
+        .limit(20);
+
+    const list = document.getElementById('movements-list');
+    list.innerHTML = '';
+
+    if (movementsError) {
+        list.textContent = 'No se pudo cargar el historial.';
+        return;
+    }
+
+    if (!movements || movements.length === 0) {
+        list.textContent = 'Todavía no tienes movimientos.';
+        return;
+    }
+
+    movements.forEach(movement => {
+        const item = document.createElement('div');
+        item.className = 'history-item';
+
+        const title = document.createElement('strong');
+        title.textContent =
+            movement.movement_type === 'received'
+            ? 'ENTRADA DE NIX'
+            : 'SALIDA DE NIX';
+
+        const amount = document.createElement('p');
+        amount.className =
+            movement.movement_type === 'received'
+            ? 'received'
+            : 'sent';
+
+        amount.textContent =
+            (movement.movement_type === 'received' ? '+' : '-') +
+            Number(movement.amount).toLocaleString('es-ES') +
+            ' NIX';
+
+        const description = document.createElement('p');
+        description.textContent =
+            movement.description || 'Sin descripción';
+
+        const date = document.createElement('small');
+        date.textContent = new Date(movement.created_at)
+            .toLocaleString('es-ES');
+
+        item.appendChild(title);
+        item.appendChild(amount);
+        item.appendChild(description);
+        item.appendChild(date);
+
+        list.appendChild(item);
+    });
 }
 
+// REGISTRO
 document.getElementById('register-form')
 .addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -1049,6 +539,7 @@ document.getElementById('register-form')
     }
 });
 
+// INICIO DE SESIÓN
 document.getElementById('login-form')
 .addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -1072,19 +563,34 @@ document.getElementById('login-form')
     await loadWallet(data.user);
 });
 
+// CERRAR SESIÓN
 document.getElementById('logout-button')
 .addEventListener('click', async () => {
-    await db.auth.signOut();
+    const { error } = await db.auth.signOut();
+
+    if (error) {
+        message.textContent = error.message;
+        return;
+    }
 
     document.getElementById('user-wallet').style.display = 'none';
     document.getElementById('login-form').style.display = 'block';
     document.getElementById('register-form').style.display = 'block';
 
+    document.getElementById('movements-list').innerHTML =
+        '<p>Los movimientos aparecerán aquí.</p>';
+
     message.textContent = 'Has cerrado sesión.';
 });
 
+// COMPROBAR SESIÓN EXISTENTE
 async function checkSession() {
-    const { data } = await db.auth.getSession();
+    const { data, error } = await db.auth.getSession();
+
+    if (error) {
+        message.textContent = 'No se pudo comprobar la sesión.';
+        return;
+    }
 
     if (data.session) {
         await loadWallet(data.session.user);
@@ -1093,8 +599,6 @@ async function checkSession() {
 
 checkSession();
 </script>
-</body>
-</html>
 
 </body>
 </html>
