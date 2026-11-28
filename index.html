@@ -109,7 +109,7 @@ section.content-section,.dashboard{padding:85px 0;border-top:1px solid #1b2b19}
 .movement-icon.outgoing{background:#382515;color:var(--orange)}
 .movement-left{display:flex;align-items:center;gap:11px;min-width:0}
 
-/* NUEVO PERFIL */
+/* PERFIL PERSONAL */
 .profile-card{background:linear-gradient(145deg,#111d10,#080e08);border:1px solid #456b30;border-radius:14px;padding:25px;margin-bottom:20px;position:relative;overflow:hidden}
 .profile-card:after{content:"N";position:absolute;right:20px;top:5px;font-family:Orbitron;font-size:110px;font-weight:900;color:#a3ff1209;pointer-events:none}
 .profile-top{display:flex;align-items:center;gap:17px;margin-bottom:25px;position:relative;z-index:1}
@@ -362,8 +362,10 @@ input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
     <div style="height:1px;background:#263c21;margin:25px 0"></div>
     <h3>CREAR UNA CUENTA</h3>
     <form id="register-form" style="margin-top:15px">
-     <input id="register-email" type="email" class="auth-input" placeholder="Tu correo electrónico" required>
-     <input id="register-password" type="password" class="auth-input" placeholder="Crea una contraseña (mínimo 8 caracteres)" minlength="8" required>
+     <input id="register-username" type="text" class="auth-input" placeholder="Elige tu nombre de usuario" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" title="Usa entre 3 y 20 letras, números o guiones bajos" autocomplete="username" required>
+     <p class="notice" style="margin:0 0 12px">Entre 3 y 20 caracteres. Puedes usar letras, números y guion bajo (_).</p>
+     <input id="register-email" type="email" class="auth-input" placeholder="Tu correo electrónico" autocomplete="email" required>
+     <input id="register-password" type="password" class="auth-input" placeholder="Crea una contraseña (mínimo 8 caracteres)" minlength="8" autocomplete="new-password" required>
      <button type="submit" class="auth-button" style="width:100%">REGISTRARME</button>
     </form>
    </div>
@@ -371,8 +373,6 @@ input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
   </div>
 
   <div id="user-wallet" style="display:none;max-width:650px;margin:25px auto 0">
-
-   <!-- NUEVO PERFIL PERSONAL -->
    <div class="profile-card">
     <div class="profile-top">
      <div class="profile-avatar" id="profile-avatar">N</div>
@@ -478,7 +478,8 @@ function resetProfile(){
 // ACTUALIZAR PERFIL
 function updateProfile(user,profile,balance,movements){
  const email=user.email||'Usuario NixoCoin';
- const username=profile?.username||email.split('@')[0]||'Usuario Nixo';
+ const metadataUsername=user.user_metadata?.username;
+ const username=profile?.username||metadataUsername||email.split('@')[0]||'Usuario Nixo';
  const createdAt=profile?.created_at||user.created_at;
 
  document.getElementById('profile-avatar').textContent=username.charAt(0).toUpperCase();
@@ -602,29 +603,32 @@ function updateDashboard(balance,movements,user){
 async function loadWallet(user){
  document.getElementById('auth-forms').style.display='none';
  document.getElementById('user-wallet').style.display='block';
- document.getElementById('user-email').textContent=user.email;
+ document.getElementById('user-email').textContent=user.email||'Cuenta conectada';
  document.getElementById('dash-account').textContent='Cuenta conectada';
  document.getElementById('dash-status').textContent='CARGANDO';
  document.getElementById('dash-connection').textContent='CARGANDO DATOS';
 
+ // MOSTRAR DATOS DE PERFIL DISPONIBLES MIENTRAS SE CONSULTA SUPABASE
+ updateProfile(user,null,0,[]);
+
  // CARGAR CARTERA
- const {data:wallet,error}=await db.from('wallets')
+ const {data:wallet,error:walletError}=await db.from('wallets')
   .select('balance')
   .eq('user_id',user.id)
-  .single();
+  .maybeSingle();
 
- if(error){
+ let balance=wallet?.balance;
+
+ if(walletError || !wallet){
   document.getElementById('user-balance').textContent='No disponible';
-  document.getElementById('dash-status').textContent='ERROR';
-  document.getElementById('dash-connection').textContent='ERROR DE CONEXIÓN';
-  setMessage('No se pudo cargar la cartera. Comprueba la configuración de Supabase.');
-  return;
+  document.getElementById('profile-balance').textContent='No disponible';
+  document.getElementById('dash-status').textContent='CARTERA NO DISPONIBLE';
+ }else{
+  document.getElementById('user-balance').textContent=formatNix(balance);
+  document.getElementById('dash-balance').textContent=formatNix(balance);
  }
 
- document.getElementById('user-balance').textContent=formatNix(wallet.balance);
- document.getElementById('dash-balance').textContent=formatNix(wallet.balance);
-
- // CARGAR PERFIL
+ // CARGAR PERFIL: SI FALLA, USAR LOS DATOS DE LA CUENTA
  const {data:profile,error:profileError}=await db.from('profiles')
   .select('username,created_at')
   .eq('id',user.id)
@@ -641,19 +645,18 @@ async function loadWallet(user){
   .order('created_at',{ascending:false})
   .limit(100);
 
+ const safeMovements=movementError?[]:(movements||[]);
+
+ // ACTUALIZAR EL PERFIL AUNQUE ALGUNA CONSULTA NO ESTÉ DISPONIBLE
+ updateProfile(user,profile,balance??0,safeMovements);
+
+ // HISTORIAL PERSONAL
  const list=document.getElementById('movements-list');
  list.innerHTML='';
 
  if(movementError){
-  list.textContent='No se pudo cargar el historial.';
-  document.getElementById('dash-status').textContent='ERROR';
-  document.getElementById('dash-connection').textContent='ERROR AL CARGAR HISTORIAL';
-  return;
- }
-
- const safeMovements=movements||[];
-
- if(safeMovements.length===0){
+  list.textContent='No se pudo cargar el historial en este momento.';
+ }else if(safeMovements.length===0){
   list.textContent='Todavía no tienes movimientos.';
  }else{
   safeMovements.slice(0,20).forEach(m=>{
@@ -678,24 +681,54 @@ async function loadWallet(user){
   });
  }
 
- // ACTUALIZAR PERFIL Y DASHBOARD
- updateProfile(user,profile,wallet.balance,safeMovements);
- updateDashboard(wallet.balance,safeMovements,user);
+ // ACTUALIZAR DASHBOARD SI HAY SALDO DISPONIBLE
+ if(balance!==undefined && balance!==null){
+  updateDashboard(balance,safeMovements,user);
+ }else{
+  document.getElementById('dash-connection').textContent='CUENTA CONECTADA · CARTERA NO DISPONIBLE';
+  document.getElementById('dash-movements').innerHTML=movementError
+   ?'<p class="empty-state">No se pudo cargar el historial.</p>'
+   :'<p class="empty-state">No hay movimientos registrados.</p>';
+ }
 
- setMessage(profileError?'Cuenta conectada. Algunos datos del perfil no están disponibles.':'Cuenta conectada correctamente.');
+ if(walletError || !wallet){
+  setMessage('Cuenta conectada. No se pudo cargar el saldo, pero tu perfil sigue disponible.');
+ }else if(profileError){
+  setMessage('Cuenta conectada. Se muestran los datos disponibles; el perfil de Supabase no se pudo consultar.');
+ }else if(movementError){
+  setMessage('Cuenta conectada. El perfil y el saldo están disponibles, pero no se pudo cargar el historial.');
+ }else{
+  setMessage('Cuenta conectada correctamente.');
+ }
 }
 
-// REGISTRO
+// REGISTRO CON NOMBRE DE USUARIO PERSONALIZADO
 document.getElementById('register-form').addEventListener('submit',async e=>{
  e.preventDefault();
+
  const button=e.submitter;
  button.disabled=true;
  setMessage('Creando tu cuenta...');
 
+ const username=document.getElementById('register-username').value.trim();
  const email=document.getElementById('register-email').value.trim();
  const password=document.getElementById('register-password').value;
 
- const {data,error}=await db.auth.signUp({email,password});
+ const usernamePattern=/^[A-Za-z0-9_]{3,20}$/;
+
+ if(!usernamePattern.test(username)){
+  setMessage('El nombre debe tener entre 3 y 20 caracteres y solo puede incluir letras, números o guion bajo.');
+  button.disabled=false;
+  return;
+ }
+
+ const {data,error}=await db.auth.signUp({
+  email,
+  password,
+  options:{
+   data:{username:username}
+  }
+ });
 
  button.disabled=false;
 
@@ -704,7 +737,7 @@ document.getElementById('register-form').addEventListener('submit',async e=>{
   return;
  }
 
- if(data.session){
+ if(data.session && data.user){
   setMessage('Cuenta creada correctamente.');
   await loadWallet(data.user);
  }else{
@@ -715,6 +748,7 @@ document.getElementById('register-form').addEventListener('submit',async e=>{
 // INICIO DE SESIÓN
 document.getElementById('login-form').addEventListener('submit',async e=>{
  e.preventDefault();
+
  const button=e.submitter;
  button.disabled=true;
  setMessage('Iniciando sesión...');
@@ -737,6 +771,7 @@ document.getElementById('login-form').addEventListener('submit',async e=>{
 // CERRAR SESIÓN
 document.getElementById('logout-button').addEventListener('click',async()=>{
  const {error}=await db.auth.signOut();
+
  if(error){
   setMessage(error.message);
   return;
@@ -752,10 +787,12 @@ document.getElementById('logout-button').addEventListener('click',async()=>{
 // RESTAURAR SESIÓN
 async function checkSession(){
  const {data,error}=await db.auth.getSession();
+
  if(error){
   setMessage('No se pudo comprobar la sesión.');
   return;
  }
+
  if(data.session) await loadWallet(data.session.user);
 }
 
