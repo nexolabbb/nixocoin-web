@@ -328,6 +328,140 @@ section.content-section,.dashboard{padding:60px 0}
     </div>
 </section>
 
+<section class="content-section" id="academia">
+    <div class="container">
+        <div class="section-tag">03 / NIXO ACADEMY</div>
+        <h2 class="section-title">ACADEMIA NIXO</h2>
+        <p class="section-description">
+            Aprende los fundamentos de los mercados financieros,
+            las velas japonesas y la oferta y demanda.
+            Todo mediante ejemplos ficticios y ejercicios educativos.
+        </p>
+
+        <div class="cards">
+            <article class="card">
+                <div class="card-icon">◩</div>
+                <h3>VELAS JAPONESAS</h3>
+                <p>Aprende a interpretar apertura, cierre, máximos, mínimos y movimientos de las velas.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">⇅</div>
+                <h3>OFERTA Y DEMANDA</h3>
+                <p>Descubre cómo interactúan compradores y vendedores y por qué pueden cambiar los precios.</p>
+            </article>
+            <article class="card">
+                <div class="card-icon">⌁</div>
+                <h3>TENDENCIAS</h3>
+                <p>Conoce las tendencias ascendentes, descendentes y laterales.</p>
+            </article>
+        </div>
+
+        <div class="dashboard-box" style="margin-top:30px;">
+            <h3>LECCIÓN 01 · ANATOMÍA DE UNA VELA</h3>
+            <p style="color:var(--muted);line-height:1.8;margin-bottom:20px;">
+                Cada vela representa lo que ha ocurrido durante un periodo de tiempo.
+                Su cuerpo muestra la apertura y el cierre. Sus mechas muestran
+                el máximo y el mínimo alcanzados.
+            </p>
+
+            <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;">
+                <div class="dashboard-card" style="text-align:center;">
+                    <div style="font-size:45px;color:#a3ff12;">▮</div>
+                    <h3 style="color:#a3ff12;">VERDE</h3>
+                    <p style="margin-top:10px;">El cierre fue superior a la apertura.</p>
+                </div>
+                <div class="dashboard-card" style="text-align:center;">
+                    <div style="font-size:45px;color:#ff7373;">▮</div>
+                    <h3 style="color:#ff7373;">ROJA</h3>
+                    <p style="margin-top:10px;">El cierre fue inferior a la apertura.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-box" style="margin-top:20px;">
+            <h3>LECCIÓN 02 · OFERTA Y DEMANDA</h3>
+            <p style="color:var(--muted);line-height:1.9;">
+                <strong style="color:var(--green);">Demanda:</strong>
+                representa el interés de los compradores por adquirir algo.
+                <br><br>
+                <strong style="color:#ffb36b;">Oferta:</strong>
+                representa la cantidad que los vendedores quieren ofrecer.
+                <br><br>
+                Cuando la demanda supera a la oferta, puede aparecer presión
+                para que el precio suba. Cuando la oferta supera a la demanda,
+                puede aparecer presión para que baje.
+            </p>
+        </div>
+
+        <div class="dashboard-box" style="margin-top:20px;">
+            <h3>LECCIÓN 03 · TENDENCIAS</h3>
+            <div class="cards">
+                <article class="card">
+                    <h3 style="color:var(--green);">↗ ALCISTA</h3>
+                    <p>El precio va formando máximos y mínimos cada vez más altos.</p>
+                </article>
+                <article class="card">
+                    <h3 style="color:#ff7373;">↘ BAJISTA</h3>
+                    <p>El precio va formando máximos y mínimos cada vez más bajos.</p>
+                </article>
+                <article class="card">
+                    <h3 style="color:#aab8a5;">→ LATERAL</h3>
+                    <p>El precio se mueve dentro de una zona sin una dirección clara.</p>
+                </article>
+            </div>
+        </div>
+
+        <div class="dashboard-box" style="margin-top:20px;">
+            <h3>ENTRENAMIENTO · COMPRUEBA LO APRENDIDO</h3>
+            <p style="color:var(--muted);margin-bottom:20px;">
+                Preguntas educativas con situaciones ficticias.
+            </p>
+
+            <div id="nixo-quiz">
+                <div class="movement" style="display:block;">
+                    <strong>1. ¿Qué indica una vela verde?</strong>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q1" value="a"> El precio cerró por encima de la apertura.
+                    </label>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q1" value="b"> El precio cerró por debajo de la apertura.
+                    </label>
+                </div>
+
+                <div class="movement" style="display:block;">
+                    <strong>2. ¿Qué representa la demanda?</strong>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q2" value="a"> El interés de los compradores.
+                    </label>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q2" value="b"> El número de gráficos.
+                    </label>
+                </div>
+
+                <div class="movement" style="display:block;">
+                    <strong>3. ¿Qué caracteriza una tendencia alcista?</strong>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q3" value="a"> Máximos y mínimos cada vez más bajos.
+                    </label>
+                    <label style="display:block;padding:12px 0;">
+                        <input type="radio" name="q3" value="b"> Máximos y mínimos cada vez más altos.
+                    </label>
+                </div>
+
+                <button class="auth-button" type="button" onclick="corregirNixoQuiz()">
+                    CORREGIR EJERCICIO
+                </button>
+                <p id="nixo-quiz-result" class="auth-message"></p>
+            </div>
+        </div>
+
+        <p class="notice" style="text-align:center;color:var(--muted);">
+            Academia educativa. Los ejemplos no son señales de compra o venta.
+            Los gráficos no permiten predecir con certeza el futuro.
+        </p>
+    </div>
+</section>
+
 <section class="content-section" id="vision">
     <div class="container">
         <div class="vision-box">
