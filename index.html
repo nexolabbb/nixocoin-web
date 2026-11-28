@@ -123,6 +123,15 @@ section.content-section,.dashboard{padding:85px 0;border-top:1px solid #1b2b19}
 .profile-detail small{display:block;color:var(--muted);font-size:9px;letter-spacing:1px;margin-bottom:9px}
 .profile-detail strong{display:block;color:var(--green);font-family:Orbitron;font-size:12px;overflow-wrap:anywhere}
 .profile-note{color:#82917d;font-size:10px;line-height:1.7;margin-top:15px}
+
+/* CONFIGURACIÓN DE CUENTA */
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.settings-panel{background:linear-gradient(145deg,#111b10,#090e09);border:1px solid #263c21;border-radius:12px;padding:23px;min-width:0}
+.settings-panel h3{font-family:Orbitron;font-size:13px;margin-bottom:12px}
+.settings-panel>p{color:var(--muted);font-size:11px;line-height:1.7;margin-bottom:18px}
+.settings-message{font-size:12px;line-height:1.7;margin-top:13px;min-height:20px;color:var(--green)}
+.settings-message.error{color:var(--red)}
+.settings-panel .auth-button{width:100%;margin-top:5px}
 .vision-box{text-align:center;padding:55px 30px;border:1px solid #466a30;border-radius:16px;background:radial-gradient(ellipse at center,#24421a55,transparent 70%),#0b120a}
 .vision-box h2{font-family:Orbitron;font-size:clamp(25px,4vw,38px);margin-bottom:20px}
 .vision-box p{max-width:700px;margin:auto;color:#a6b69e;line-height:1.9}
@@ -156,7 +165,7 @@ input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
 .notice{margin-top:15px;line-height:1.7;color:var(--muted);font-size:11px}
 .empty-state{color:var(--muted);font-size:12px;line-height:1.8;padding:15px 0}
 @media(max-width:950px){.dashboard-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.cards{grid-template-columns:1fr}.dashboard-bottom{grid-template-columns:1fr}.digital-panel{min-height:320px}}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:55px}.cards{grid-template-columns:1fr}.dashboard-bottom{grid-template-columns:1fr}.digital-panel{min-height:320px}.settings-grid{grid-template-columns:1fr}}
 @media(max-width:600px){
  .nav-content{flex-wrap:wrap;padding:14px 0}
  .nav-links{order:3;width:100%;justify-content:space-between;gap:7px}
@@ -403,6 +412,38 @@ input[type=range]{width:100%;accent-color:var(--green);cursor:pointer}
     <p class="profile-note">Tu perfil muestra los datos asociados a tu cuenta. La información se carga desde la base de datos de NixoCoin.</p>
    </div>
 
+   <!-- CENTRO DE CONFIGURACIÓN -->
+   <div class="dashboard-box">
+    <div class="dashboard-box-heading">
+     <h3>CENTRO DE CONFIGURACIÓN</h3>
+     <span class="demo-badge">TU CUENTA</span>
+    </div>
+
+    <div class="settings-grid">
+     <div class="settings-panel">
+      <h3>CAMBIAR USUARIO</h3>
+      <p>Elige un nuevo nombre para tu perfil. Debe tener entre 3 y 20 caracteres.</p>
+      <form id="username-form">
+       <input id="new-username" type="text" class="auth-input" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]+" placeholder="Nuevo nombre de usuario" autocomplete="username" required>
+       <button type="submit" class="auth-button" id="username-button">GUARDAR USUARIO</button>
+      </form>
+      <p id="username-message" class="settings-message" role="status"></p>
+     </div>
+
+     <div class="settings-panel">
+      <h3>CAMBIAR CONTRASEÑA</h3>
+      <p>Introduce una contraseña nueva y repítela para confirmar el cambio.</p>
+      <form id="password-form">
+       <input id="new-password" type="password" class="auth-input" minlength="8" placeholder="Nueva contraseña (mínimo 8)" autocomplete="new-password" required>
+       <input id="confirm-password" type="password" class="auth-input" minlength="8" placeholder="Repite la nueva contraseña" autocomplete="new-password" required>
+       <button type="submit" class="auth-button" id="password-button">ACTUALIZAR CONTRASEÑA</button>
+      </form>
+      <p id="password-message" class="settings-message" role="status"></p>
+     </div>
+    </div>
+    <p class="notice">Por seguridad, no compartas tu contraseña con nadie. NixoCoin nunca te la pedirá por mensajes.</p>
+   </div>
+
    <div class="dashboard-card">
     <p>CUENTA CONECTADA</p>
     <h3 id="user-email"></h3>
@@ -450,6 +491,13 @@ function formatDate(value){
  });
 }
 
+// MENSAJES DE CONFIGURACIÓN
+function setSettingsMessage(id,text,isError=false){
+ const element=document.getElementById(id);
+ element.textContent=text;
+ element.classList.toggle('error',isError);
+}
+
 // RESTABLECER EL DASHBOARD
 function resetDashboard(){
  document.getElementById('dash-balance').textContent='2.500 NIX';
@@ -488,7 +536,6 @@ function updateProfile(user,profile,balance,movements){
  document.getElementById('profile-name-value').textContent=username;
  document.getElementById('profile-created').textContent=formatDate(createdAt);
  document.getElementById('profile-balance').textContent=formatNix(balance);
- document.getElementById('profile-movements').textContent=String(movements.length);
 }
 
 // MOVIMIENTOS DEL DASHBOARD
@@ -608,10 +655,8 @@ async function loadWallet(user){
  document.getElementById('dash-status').textContent='CARGANDO';
  document.getElementById('dash-connection').textContent='CARGANDO DATOS';
 
- // MOSTRAR DATOS DE PERFIL DISPONIBLES MIENTRAS SE CONSULTA SUPABASE
  updateProfile(user,null,0,[]);
 
- // CARGAR CARTERA
  const {data:wallet,error:walletError}=await db.from('wallets')
   .select('balance')
   .eq('user_id',user.id)
@@ -628,7 +673,6 @@ async function loadWallet(user){
   document.getElementById('dash-balance').textContent=formatNix(balance);
  }
 
- // CARGAR PERFIL: SI FALLA, USAR LOS DATOS DE LA CUENTA
  const {data:profile,error:profileError}=await db.from('profiles')
   .select('username,created_at')
   .eq('id',user.id)
@@ -638,7 +682,6 @@ async function loadWallet(user){
   console.warn('No se pudo cargar el perfil:',profileError.message);
  }
 
- // CARGAR MOVIMIENTOS
  const {data:movements,error:movementError}=await db.from('movements')
   .select('movement_type,amount,description,created_at')
   .eq('user_id',user.id)
@@ -647,10 +690,15 @@ async function loadWallet(user){
 
  const safeMovements=movementError?[]:(movements||[]);
 
- // ACTUALIZAR EL PERFIL AUNQUE ALGUNA CONSULTA NO ESTÉ DISPONIBLE
  updateProfile(user,profile,balance??0,safeMovements);
 
- // HISTORIAL PERSONAL
+ // RELLENAR EL CAMPO DE CONFIGURACIÓN CON EL USUARIO ACTUAL
+ document.getElementById('new-username').value=profile?.username||user.user_metadata?.username||'';
+ document.getElementById('new-password').value='';
+ document.getElementById('confirm-password').value='';
+ setSettingsMessage('username-message','');
+ setSettingsMessage('password-message','');
+
  const list=document.getElementById('movements-list');
  list.innerHTML='';
 
@@ -681,7 +729,6 @@ async function loadWallet(user){
   });
  }
 
- // ACTUALIZAR DASHBOARD SI HAY SALDO DISPONIBLE
  if(balance!==undefined && balance!==null){
   updateDashboard(balance,safeMovements,user);
  }else{
@@ -766,6 +813,105 @@ document.getElementById('login-form').addEventListener('submit',async e=>{
 
  setMessage('Sesión iniciada.');
  await loadWallet(data.user);
+});
+
+// CAMBIAR NOMBRE DE USUARIO
+document.getElementById('username-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const button=document.getElementById('username-button');
+ const usernameInput=document.getElementById('new-username');
+ const newUsername=usernameInput.value.trim().toLowerCase();
+ const usernamePattern=/^[a-zA-Z0-9_]{3,20}$/;
+
+ if(!usernamePattern.test(newUsername)){
+  setSettingsMessage('username-message','Usa entre 3 y 20 letras, números o guiones bajos.',true);
+  return;
+ }
+
+ button.disabled=true;
+ setSettingsMessage('username-message','Guardando nombre de usuario...');
+
+ try{
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+  if(sessionError || !sessionData.session){
+   throw new Error('Tu sesión ha caducado. Inicia sesión de nuevo.');
+  }
+
+  const user=sessionData.session.user;
+
+  const {data,error}=await db.from('profiles')
+   .update({username:newUsername})
+   .eq('id',user.id)
+   .select('username,created_at')
+   .single();
+
+  if(error){
+   if(error.code==='23505'){
+    throw new Error('Ese nombre de usuario ya está ocupado. Prueba con otro.');
+   }
+   throw new Error(error.message);
+  }
+
+  await db.auth.updateUser({
+   data:{username:newUsername}
+  });
+
+  document.getElementById('profile-avatar').textContent=newUsername.charAt(0).toUpperCase();
+  document.getElementById('profile-username').textContent=data.username;
+  document.getElementById('profile-name-value').textContent=data.username;
+
+  setSettingsMessage('username-message','¡Nombre de usuario actualizado correctamente!');
+ }catch(error){
+  setSettingsMessage('username-message','No se pudo cambiar el usuario: '+error.message,true);
+ }finally{
+  button.disabled=false;
+ }
+});
+
+// CAMBIAR CONTRASEÑA
+document.getElementById('password-form').addEventListener('submit',async e=>{
+ e.preventDefault();
+
+ const button=document.getElementById('password-button');
+ const password=document.getElementById('new-password').value;
+ const confirmation=document.getElementById('confirm-password').value;
+
+ if(password.length<8){
+  setSettingsMessage('password-message','La contraseña debe tener al menos 8 caracteres.',true);
+  return;
+ }
+
+ if(password!==confirmation){
+  setSettingsMessage('password-message','Las contraseñas no coinciden. Vuelve a comprobarlas.',true);
+  return;
+ }
+
+ button.disabled=true;
+ setSettingsMessage('password-message','Actualizando contraseña...');
+
+ try{
+  const {data:sessionData,error:sessionError}=await db.auth.getSession();
+
+  if(sessionError || !sessionData.session){
+   throw new Error('Tu sesión ha caducado. Inicia sesión de nuevo.');
+  }
+
+  const {error}=await db.auth.updateUser({password:password});
+
+  if(error){
+   throw new Error(error.message);
+  }
+
+  document.getElementById('new-password').value='';
+  document.getElementById('confirm-password').value='';
+  setSettingsMessage('password-message','¡Contraseña actualizada correctamente!');
+ }catch(error){
+  setSettingsMessage('password-message','No se pudo cambiar la contraseña: '+error.message,true);
+ }finally{
+  button.disabled=false;
+ }
 });
 
 // CERRAR SESIÓN
